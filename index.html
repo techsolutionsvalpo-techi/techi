@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Techi · Tu compañero para PC y Android</title>
 <meta name="description" content="Techi es un compañero con inteligencia y personalidad que vive en tu PC y en tu teléfono. Te escucha, te habla, cuida tu equipo y funciona sin enviar tu voz a internet. Creado por Maikel Perera · TechSolutions.valpo.">
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media (max-width:420px){nav .navr .btn{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn-main{background:linear-gradient(135deg,var(--blue),#0057d9);box-shadow:0 10px 30px rgba(30,144,255,.35)}
+.btn-main{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 68%,#001b4d));color:var(--onblue,#fff);box-shadow:0 10px 30px color-mix(in srgb,var(--blue) 35%,transparent)}
 .btn-main:hover{box-shadow:0 14px 40px rgba(30,144,255,.5)}
 .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line)}
 .btn-ghost:hover{background:rgba(255,255,255,.08)}
@@ -106,14 +106,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 
 /* ---------- caras ---------- */
 .head{text-align:center;display:grid;gap:14px;justify-items:center;margin-bottom:54px}
-.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:820px){.moods{grid-template-columns:repeat(2,1fr)}}
-.mood{background:#000;border:1px solid var(--line);border-radius:var(--radius);padding:22px 12px 16px;text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:default}
-.mood:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);box-shadow:0 20px 50px rgba(30,144,255,.15)}
-.mood svg{width:100%;height:110px}
-.mood .lbl{font-family:Sora;font-weight:600;margin-top:8px}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media (max-width:960px){.moods{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:760px){.moods{grid-template-columns:repeat(2,1fr)}}
+.mood{background:#000;border:1px solid var(--line);border-radius:var(--radius);padding:12px 10px 14px;text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:default;min-width:0}
+.mood:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--blue) 55%,transparent);box-shadow:0 20px 50px color-mix(in srgb,var(--blue) 18%,transparent)}
+.mood canvas{display:block;width:100%;aspect-ratio:240/224}
+.mood .lbl{font-family:Sora;font-weight:600;margin-top:6px}
 .mood .say{font-size:12.5px;color:var(--mute)}
-.mood:hover .wig{animation:wiggle .6s ease-in-out}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 .wig{transform-box:fill-box;transform-origin:center}
 .float{animation:float 2.6s ease-in-out infinite}
@@ -137,7 +137,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media (max-width:900px){.cmds{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.cmds{grid-template-columns:1fr}}
 .cmd{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.cmds.dos{grid-template-columns:repeat(2,1fr)}
+.cmds.dos .ancho{grid-column:1/-1}
+@media (max-width:560px){.cmds.dos{grid-template-columns:1fr}}
 .cmd h3{font-size:16.5px;margin-bottom:10px}
+/* Rendimiento: lo que no se ve no se anima */
+.pausa,.pausa *{animation-play-state:paused!important}
 .cmd ul{list-style:none;display:grid;gap:7px}
 .cmd li{font-size:14px;color:var(--cyan);font-style:italic;line-height:1.4}
 .cmd li::before{content:"«"} .cmd li::after{content:"»"}
@@ -177,7 +182,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
   transition:width .5s cubic-bezier(.2,.85,.25,1),height .5s cubic-bezier(.2,.85,.25,1),border-radius .5s}
 .phone.open .isl{width:95cqw;height:31.1cqw;border-radius:8.5cqw}
 .isl .se{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;gap:1.25cqw;transition:opacity .2s}
-.isl .se i{width:1.6cqw;height:2.9cqw;border-radius:.8cqw;background:#1e90ff;animation:blink 4.8s infinite}
+.isl .se i{width:1.6cqw;height:2.9cqw;border-radius:.8cqw;background:var(--blue);animation:blink 4.8s infinite}
 .phone.listen .isl .se i{background:#1fd3ea}
 .phone.open .isl .se{opacity:0}
 .isl .big{position:absolute;inset:0;opacity:0;transition:opacity .25s}
@@ -185,6 +190,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .isl .bf{position:absolute;left:5.9cqw;top:7.8cqw;width:19.6cqw;height:18.2cqw}
 .isl .bf .e{fill:#1e90ff;transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
 .phone.listen .isl .bf .e{fill:#1fd3ea}
+/* El color que eliges tiñe toda la página: ojos, botones y acentos */
+.face .eye,.isl .bf .e,.brand .mini svg rect{fill:var(--blue)}
+.phone.listen .isl .bf .e{fill:#1fd3ea}
+/* Rendimiento: las secciones de más abajo se dibujan recién cuando te acercas */
+#voces,#colores,#android,#pronto,#novedades,#ia-nube,#planes,#preguntas{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .isl .bf .w{transform-box:fill-box;transform-origin:center;opacity:0}
 .phone.listen .isl .bf .w{opacity:1;animation:wave .7s ease-in-out infinite}
 .phone.listen .isl .bf .smile{opacity:0}
@@ -303,10 +313,10 @@ footer b{color:var(--text)}
         <a class="btn btn-ghost" href="#dl-android">Descargar para Android</a>
       </div>
       <div class="badges reveal d4">
-        <span class="badge"><b>Gratis</b> por ahora</span>
-        <span class="badge"><b>Sin suscripción</b></span>
+        <span class="badge"><b>Gratis</b> para usar</span>
+        <span class="badge">En Google Play: <b>con anuncios</b></span>
         <span class="badge">Tu voz <b>no sale</b> de tu equipo</span>
-        <span class="badge"><b>15</b> caras distintas</span>
+        <span class="badge"><b>20</b> caras distintas</span>
         <span class="badge">🌎 <b>Español · English · Português</b></span>
       </div>
     </div>
@@ -332,7 +342,7 @@ footer b{color:var(--text)}
     <div class="head">
       <span class="eyebrow reveal">Personalidad</span>
       <h2 class="reveal d1">Expresivo, cercano y con carácter propio.</h2>
-      <p class="lead reveal d2">Techi acompaña cada conversación con 15 expresiones que reflejan su estado de ánimo. Basta con pedírselo —«muéstrame tu cara de feliz», «ponte de gato»— y responde con la expresión adecuada.</p>
+      <p class="lead reveal d2">Estas son sus caras, con los mismos trazos y movimientos de la app. Pídele cualquiera de sus 15 expresiones —«muéstrame tu cara de feliz», «haz de gato»— o una de sus animaciones: audífonos cuando suena música, baile, malabares, golf y gorro de fiesta en tu cumpleaños.</p>
     </div>
     <div class="moods" id="moods"></div>
   </div>
@@ -402,7 +412,7 @@ footer b{color:var(--text)}
     <div class="head">
       <span class="eyebrow reveal">Diseño</span>
       <h2 class="reveal d1">En tu escritorio y en tu bolsillo.<br>A tu color.</h2>
-      <p class="lead reveal d2">Así se ve Techi en el PC y en el celular. Elige uno de sus siete colores y sus ojos, la cápsula, los botones y el chat cambian contigo. En Ajustes › Personalización o con la voz: «Techi, ponte verde».</p>
+      <p class="lead reveal d2">Así se ve Techi en el PC y en el celular. Elige uno de sus ocho colores y sus ojos, la cápsula, los botones y el chat cambian contigo. En Ajustes › Personalización o con la voz: «Techi, ponte verde».</p>
     </div>
     <div class="cpick reveal" id="cpick" role="radiogroup" aria-label="Color de Techi">
       <button type="button" role="radio" aria-checked="true" tabindex="0" data-c="azul" style="--c:#1e90ff"><i></i>Azul</button>
@@ -412,22 +422,22 @@ footer b{color:var(--text)}
       <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="naranja" style="--c:#f97316"><i></i>Naranja</button>
       <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="morado" style="--c:#a855f7"><i></i>Morado</button>
       <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="rosado" style="--c:#f472b6"><i></i>Rosado</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="rojo" style="--c:#ff2d55"><i></i>Rojo</button>
     </div>
     <div class="cview reveal d1" id="cview">
       <div class="cpc">
-        <img class="cpill" id="cCap" src="img/colores/capsula_azul.png" alt="Cápsula de Techi en el escritorio, color azul" loading="lazy">
-        <img class="shot" id="cPc" src="img/colores/pc_azul.png" width="1103" height="847" alt="Techi en el computador, color azul" loading="lazy">
+        <img class="cpill" id="cCap" src="img/colores/capsula_azul.webp" alt="Cápsula de Techi en el escritorio, color azul" loading="lazy">
+        <img class="shot" id="cPc" src="img/colores/pc_azul.webp" width="1103" height="847" alt="Techi en el computador, color azul" loading="lazy">
         <p class="ccap">En tu computador</p>
       </div>
       <div>
         <div class="cand">
-          <img id="cAnd1" src="img/colores/android_capsula_azul.jpg" width="716" height="1599" alt="Cápsula de Techi en Android, color azul" loading="lazy">
-          <img id="cAnd2" src="img/colores/android_azul.jpg" width="716" height="1599" alt="Techi en Android, color azul" loading="lazy">
+          <img id="cAnd1" src="img/colores/android_capsula_azul.webp" width="716" height="1599" alt="Cápsula de Techi en Android, color azul" loading="lazy">
+          <img id="cAnd2" src="img/colores/android_azul.webp" width="716" height="1599" alt="Techi en Android, color azul" loading="lazy">
         </div>
         <p class="ccap" style="margin-top:14px">En tu teléfono</p>
       </div>
     </div>
-    <p class="ccap" style="margin-top:22px">Sin rojo: ese color queda reservado para las alertas.</p>
   </div>
 </section>
 
@@ -485,6 +495,24 @@ footer b{color:var(--text)}
   </div>
 </section>
 
+<!-- ============ MUY PRONTO (Android 1.11) ============ -->
+<section id="pronto" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow reveal">Muy pronto en Android</span>
+      <h2 class="reveal d1">Techi acompaña, aconseja y enseña, incluso sin internet.</h2>
+      <p class="lead reveal d2">La nueva versión para Android está en pruebas antes de llegar a Google Play. Esto es lo que trae.</p>
+    </div>
+    <div class="cmds dos">
+      <div class="cmd reveal"><h3>Compañía que sigue el hilo</h3><p class="nov">Le cuentas que tuviste un mal día y te pregunta qué pasó, recuerda el tema (trabajo, estudios, familia…) y te propone respirar juntos, poner música o contarte un chiste. Si hablas de hacerte daño, te indica a quién acudir.</p></div>
+      <div class="cmd reveal d1"><h3>Un técnico en el bolsillo</h3><p class="nov">Consolas, mandos, celulares, notebooks, PC de torre y monitores: drift del stick, calentamiento, sin imagen, no carga, armar un PC… Pasos claros y seguros, y te avisa cuándo conviene ir a un técnico.</p></div>
+      <div class="cmd reveal"><h3>Mini clases de idiomas</h3><p class="nov">Lecciones cortas con práctica y corrección, palabra del día y frases de la vida diaria en inglés, español y portugués.</p></div>
+      <div class="cmd reveal d1"><h3>Bienvenida a tu manera</h3><p class="nov">La primera vez eliges idioma y Techi te pregunta tu nombre, cumpleaños y ciudad, con un recorrido corto de 7 pasos.</p></div>
+      <div class="cmd reveal ancho"><h3>Un widget que no te saca de tu pantalla</h3><p class="nov">Escríbele o toca el micrófono desde la pantalla de inicio: Techi responde en un panel pequeño, sin entrar a la app. Ideal si no usas la cápsula.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ DESCARGAS ============ -->
 <section id="descargar">
   <div class="wrap">
@@ -504,10 +532,9 @@ footer b{color:var(--text)}
       <div class="dlc reveal d1" id="dl-android">
         <h3>📱 Android</h3>
         <span class="ver" id="verAnd">Android 8 o superior</span>
-        <ul><li>Abre el .apk descargado y toca <b>Instalar</b>.</li><li>Abre Techi y toca <b>Permitir</b> en cada ventana. ¡Listo!</li><li>Descarga de unos 122 MB (instalado ocupa unos 170 MB) porque trae su propio oído y su motor de IA. La IA (0,5 a 1,1 GB) se descarga sola con Wi-Fi.</li></ul>
-        <a class="btn btn-main" id="dlAnd" href="#">Descargar para Android</a>
-        <span class="note">No hace falta apagar Play Protect ni cambiar ajustes de seguridad.</span>
-        <span class="note warnapp" id="inAppWarn" hidden>⚠ Estás en el navegador de TikTok, Instagram o Facebook: ahí el archivo suele bajar dañado («el paquete no es válido»). Toca ⋯ y elige <b>«Abrir en el navegador»</b> (Chrome) antes de descargar.</span>
+        <ul><li>Instálalo desde Google Play y toca <b>Abrir</b>.</li><li>Abre Techi y toca <b>Permitir</b> en cada ventana. ¡Listo!</li><li>Se actualiza solo desde Google Play. Trae su propio oído y su motor de IA; la IA (0,5 a 1,1 GB) se descarga sola con Wi-Fi.</li></ul>
+        <a class="btn btn-main" id="dlAnd" href="https://play.google.com/store/apps/details?id=cl.techsolutions.techi" rel="noopener">Disponible en Google Play</a>
+        <span class="note">Gratis, con anuncios. TechiPro los quita.</span>
       </div>
     </div>
   </div>
@@ -543,7 +570,7 @@ footer b{color:var(--text)}
     <div class="head">
       <span class="eyebrow reveal">Actualizaciones</span>
       <h2 class="reveal d1">Lo nuevo en Techi.</h2>
-      <p class="lead lx reveal d2"><span id="novVer">Versión 6.3.8 para Windows y 1.9.7 para Android.</span> <span id="novLead2">Techi se actualiza solo: no tienes que volver a descargarlo.</span></p>
+      <p class="lead lx reveal d2"><span id="novVer">Versión 6.3.9 para Windows y 1.11.0 para Android.</span> <span id="novLead2">Techi se actualiza solo: no tienes que volver a descargarlo.</span></p>
     </div>
     <div class="cmds">
       <div class="cmd reveal"><h3>🌎 Español, English y Português</h3><p class="nov">Techi ahora te entiende y te responde en español, inglés o portugués: la pantalla, su voz, las órdenes («abre WhatsApp», «open WhatsApp», «abra o WhatsApp») y la conversación. Se elige en Ajustes › Idioma.</p></div>
@@ -586,12 +613,12 @@ footer b{color:var(--text)}
       <div class="dlc reveal">
         <h3>🎁 Gratis</h3>
         <span class="ver">Disponible hoy</span>
-        <ul><li>Una cuota diaria con el servidor inteligente para que cualquiera lo pruebe y lo use a diario (hoy: 20 consultas inteligentes y 150 órdenes por voz por equipo).</li><li>En Ajustes › Conexión IA ves cuántas te quedan.</li><li>Si se acaba la cuota del día, Techi sigue funcionando con su IA local y al día siguiente vuelve a tener consultas.</li></ul>
+        <ul><li>Una cuota diaria con el servidor inteligente para que cualquiera lo pruebe y lo use a diario (hoy: 10 consultas inteligentes y 150 órdenes por voz por equipo).</li><li>En Ajustes › Conexión IA ves cuántas te quedan.</li><li>Si se acaba la cuota del día, Techi sigue funcionando con su IA local y al día siguiente vuelve a tener consultas.</li><li>En la versión de Google Play verás anuncios; en el Modo niño y el Modo niña son aptos para niños y sin personalizar. TechiPro los quita.</li><li>3 colores gratis (azul, amarillo y verde), Modo niño y Modo niña con sus propias caras y diagnóstico inteligente de tu teléfono.</li></ul>
       </div>
       <div class="dlc reveal d1">
-        <h3>⭐ Pro / Plus</h3>
-        <span class="ver">Próximamente</span>
-        <ul><li>Uso ilimitado de la IA inteligente.</li><li>Funciones avanzadas sin restricciones.</li><li>Te avisaremos en esta página y en Instagram @techsolutions.valpo cuando esté disponible.</li></ul>
+        <h3>⭐ TechiPro (opcional)</h3>
+        <span class="ver">En Google Play</span>
+        <ul><li>Sin anuncios.</li><li>IA inteligente sin límite diario.</li><li>Diagnóstico profundo: temperatura, pasta térmica, batería y salud de tu teléfono.</li><li>Comandos avanzados, como organizar tus pantallas con un toque.</li><li>Los 5 colores extra: celeste, naranja, morado, rosado y rojo.</li><li>3 días de prueba gratis; se cancela cuando quieras en Google Play. Mensual $4.900 CLP ($4.99 USD) o anual $44.900 CLP ($44.99 USD); en Google Play ves el precio en tu moneda.</li></ul>
       </div>
     </div>
   </div>
@@ -602,18 +629,18 @@ footer b{color:var(--text)}
   <div class="wrap">
     <div class="head"><h2 class="reveal">Preguntas frecuentes</h2></div>
     <div class="faq">
-      <details class="reveal"><summary>¿Techi me espía, graba lo que digo o roba mis datos?</summary><p>No. Techi solo espera su nombre, «Techi», y eso ocurre dentro de tu equipo: tu voz se convierte en texto ahí mismo y el audio no se guarda ni se envía. No tiene cuentas, ni anuncios, ni rastreo, y TechSolutions.valpo no tiene servidores donde guardar tus conversaciones. Solo usa internet cuando le pides algo que lo necesita: el clima, Wikipedia, un mapa o buscar actualizaciones. Si quieres que no escuche nada, dile «Techi, descansa» y suelta el micrófono por completo.</p></details>
+      <details class="reveal"><summary>¿Techi me espía, graba lo que digo o roba mis datos?</summary><p>No. Techi solo espera su nombre, «Techi», y eso ocurre dentro de tu equipo: tu voz se convierte en texto ahí mismo y el audio no se guarda ni se envía. No pide cuentas, y TechSolutions.valpo no tiene servidores donde guardar tus conversaciones. La versión de Google Play mostrará anuncios de Google (con TechiPro no aparecen); la política de privacidad explica qué datos usan. Solo usa internet cuando le pides algo que lo necesita: el clima, Wikipedia, un mapa o buscar actualizaciones. Si quieres que no escuche nada, dile «Techi, descansa» y suelta el micrófono por completo.</p></details>
       <details class="reveal"><summary>¿Qué inteligencia artificial usa? ¿Es ChatGPT o Gemini?</summary><p>No es ChatGPT ni Gemini. De fábrica no manda nada a la nube; solo si tú activas el motor inteligente en la nube (opcional), el audio y el texto de tus órdenes pasan por el servidor de TechSolutions.valpo y el servicio de IA Groq para entenderte, sin guardarse. Techi es un programa de TechSolutions.valpo: sus conversaciones y órdenes están programadas a mano, y entiende lo que dices por su significado con un modelo liviano que viene dentro de la app. Para escuchar y hablar usa piezas de código abierto y gratuitas que funcionan en tu equipo, sin internet (los créditos y licencias vienen con la app). No se entrenó con tus datos: solo aprende lo que tú le confirmas, y eso queda en tu equipo. Además, en el PC y en Android Techi trae su propia IA (Qwen3 y Qwen2.5 de Alibaba Cloud, gratuitas y de licencia Apache 2.0, con el motor llama.cpp): se descarga sola la primera vez (en el teléfono, con Wi-Fi), elige un modelo compacto que tu equipo aguanta sin calentarse (hasta Qwen3 1.7B en el PC y en un teléfono de 8 GB), se carga solo cuando hace falta y funciona sin internet. Recuerda lo último que conversaron, así entiende «¿y la de Italia?» o «no, mejor en YouTube». Cuando una frase no es clara, la IA la interpreta.</p></details>
       <details class="reveal"><summary>¿Puedo usar Techi junto con Gemini, Siri u otro asistente?</summary><p>Sí. Techi funciona aparte y no choca con otros asistentes. Si quieres usar Gemini o ChatGPT, dile «Techi, abre Gemini» y te lo abre.</p></details>
       <details class="reveal"><summary>¿En qué idiomas funciona Techi?</summary><p>En español, inglés y portugués: la pantalla, su voz, las órdenes y la conversación. Se cambia en Ajustes › Idioma (en Android es la primera tarjeta). Esta página también está en los tres idiomas: usa los botones ES · EN · PT de arriba.</p></details>
       <details class="reveal"><summary>¿Para qué pide permisos en Android?</summary><p>Antes de pedir nada, Techi te explica cada permiso. Al comienzo pide solo dos: <b>micrófono</b> (para escucharte) y <b>notificaciones</b> (para tus recordatorios). Después, «mostrar sobre otras apps» para que la cápsula aparezca arriba. Contactos, llamadas y calendario los pide recién cuando le pides llamar a alguien o anotar algo. No pide ubicación, cámara, SMS ni acceso a tus fotos, y puedes quitar cualquier permiso en Ajustes › Apps › Techi.</p></details>
       <details class="reveal"><summary>¿Cómo le pongo voz de hombre (o de mujer)?</summary><p>En el PC: Ajustes › Voz y activación, elige una de las 15 voces (8 de hombre y 7 de mujer) o dile «Techi, pon voz de hombre». En Android: Ajustes › Voz de Techi, elige otra voz del teléfono o el tono «Grave (hombre)», o dile «Techi, pon voz de hombre».</p></details>
       <details class="reveal"><summary>¿Techi solo responde si lo llamo?</summary><p>Sí. Reacciona cuando dices su nombre al comienzo («Techi, ¿cómo estás?») o al final de una frase corta («¿cómo estás, Techi?»). En Android, mientras suena un video o música en el teléfono no escucha su nombre, para no despertarse con lo que dicen en YouTube, TikTok o Instagram; ahí basta con tocar la cápsula. Puedes decir la orden de corrido, sin esperar: «Techi, pon música».</p></details>
-      <details class="reveal"><summary>¿Cuánto cuesta?</summary><p>Hoy es gratis, con una cuota diaria de consultas al servidor inteligente. Próximamente habrá una versión Pro / Plus para quienes necesiten uso ilimitado. Si te gusta, puedes invitarle un café para apoyar el proyecto.</p></details>
+      <details class="reveal"><summary>¿Cuánto cuesta?</summary><p>Techi es gratis para usar todos los días, con una cuota diaria de consultas al servidor inteligente. TechiPro, una suscripción opcional en la versión de Google Play ($4.900 CLP o $4.99 USD al mes; $44.900 CLP o $44.99 USD al año, con 3 días de prueba gratis), quita ese límite y los anuncios y agrega funciones avanzadas. La versión de Google Play muestra anuncios; con TechiPro no ves ninguno. Si te gusta, también puedes invitarle un café para apoyar el proyecto.</p></details>
       <details class="reveal"><summary>¿Cuánto consume mi PC?</summary><p>Techi usa unos 55 MB y casi nada de procesador cuando está tranquilo. Su voz (unos 240 MB) y su oído (300 a 500 MB) se cargan cuando conversas y se liberan solos tras unos minutos sin hablar o cuando juegas. Puedes preguntarle «¿cuánto consumes?».</p></details>
       <details class="reveal"><summary>¿Cómo se actualiza?</summary><p>Solo. En PC descarga la versión nueva en segundo plano y se instala la próxima vez que lo abres. En Android la descarga y te pide tocar «Instalar» (Android siempre lo pide). Cada actualización va firmada: si alguien la altera, Techi no la instala.</p></details>
       <details class="reveal"><summary>Techi no me escucha en el PC</summary><p>Primero actualiza a la versión 6.3.4 o más nueva: arregla el caso más común, cuando tu usuario o tu carpeta tienen tildes o «ñ» (por ejemplo «José» o «Begoña»). Luego abre Techi › Ajustes › Voz y activación › «Revisar y reparar mi oído» (o escríbele «¿por qué no me escuchas?») y Techi se revisa y se arregla solo. Otras causas: 1) abriste Techi desde dentro del ZIP: haz clic derecho en el ZIP › «Extraer todo» y abre Techi.exe desde la carpeta extraída; 2) falta, o es antiguo, un componente gratuito de Microsoft (Visual C++): Techi te ofrece instalarlo con un botón; 3) Windows bloquea el micrófono: Configuración › Privacidad y seguridad › Micrófono, activa el acceso y «aplicaciones de escritorio». Y recuerda decir «Techi» antes de pedirle algo.</p></details>
-      <details class="reveal"><summary>¿Puedo cambiar el color de Techi?</summary><p>Sí. En Ajustes › Personalización elige su color: azul, celeste, verde, amarillo, naranja, morado o rosado. Cambian sus ojos, su boca, la cápsula y los detalles de la app, con el tema oscuro o el claro. También puedes decirle «Techi, ponte verde». El rojo no se ofrece porque es el color de las alertas.</p></details>
+      <details class="reveal"><summary>¿Puedo cambiar el color de Techi?</summary><p>Sí. En Ajustes › Personalización elige su color: azul, celeste, verde, amarillo, naranja, morado, rosado o rojo. Cambian sus ojos, su boca, la cápsula y los detalles de la app, con el tema oscuro o el claro. También puedes decirle «Techi, ponte rojo». Las alertas siempre salen en ámbar, así se notan con cualquier color. En la versión de Google Play para Android, azul, amarillo y verde son gratis; celeste, naranja, morado, rosado y rojo vienen con TechiPro.</p></details>
       <details class="reveal"><summary>¿Gasta mucha batería? ¿Por qué a veces deja de escuchar?</summary><p>Techi gasta poco: hay una sola cara activa a la vez, solo escucha con atención cuando hay voz cerca, su carita casi no se redibuja cuando está quieta y su IA se apaga sola a los 3 minutos sin uso. Si deja de escucharte, casi siempre es el ahorro de batería de la marca (Xiaomi, Redmi, Huawei, Honor, Samsung, Oppo, Realme, Vivo, Nokia…): en Ajustes de Techi toca «Que tu teléfono no duerma a Techi» y te lleva a la pantalla correcta de tu teléfono.</p></details>
       <details class="reveal"><summary>¿Funciona con el teléfono bloqueado?</summary><p>Sí, si lo activas: Techi › Ajustes › «Escucharme con la pantalla bloqueada». Te responde sobre la pantalla de bloqueo, y si le pides abrir una app te pide desbloquear. Viene apagado porque usa un poco más de batería.</p></details>
       <details class="reveal"><summary>¿Abre YouTube Music u otra app de música?</summary><p>Sí. «Pon música» abre Spotify si lo tienes (si no, la app de música que tengas: YouTube Music, Deezer o la del teléfono) y le da play. Para otra app, nómbrala: «pon reggaetón en YouTube Music». Si siempre usas otra, dile «mi app de música es YouTube Music». Y mientras juegas: «abre una ventana de WhatsApp», «abre Spotify en ventana flotante» o «abre Discord en pantalla dividida».</p></details>
@@ -641,10 +668,11 @@ const PAGOS = [
 
 const base = `https://github.com/${GITHUB_USUARIO}/${GITHUB_REPO}/releases/latest/download/`;
 document.getElementById("dlWin").href = base + "Techi_Windows.zip";
-document.getElementById("dlAnd").href = base + "Techi_Android.apk";
+document.getElementById("dlAnd").href = "https://play.google.com/store/apps/details?id=cl.techsolutions.techi";   // Android: solo por Google Play (se actualiza ahí)
 
 // Versiones publicadas (se leen del mismo archivo que usa la app para actualizarse)
 let PUB = null;
+const ANDROID_PLAY = "1.11.0";
 const VER_TXT = {
   es: { w: v => "Versión " + v + " · Windows 10 y 11", a: v => "Versión " + v + " · Android 8 o superior", n: (w, a) => "Versión " + w + " para Windows y " + a + " para Android." },
   en: { w: v => "Version " + v + " · Windows 10 and 11", a: v => "Version " + v + " · Android 8 or newer", n: (w, a) => "Version " + w + " for Windows and " + a + " for Android." },
@@ -654,8 +682,8 @@ function showVersions() {
   if (!PUB) return;
   const t = VER_TXT[window.LANG || "es"] || VER_TXT.es;
   if (PUB.windows) document.getElementById("verWin").textContent = t.w(PUB.windows.version);
-  if (PUB.android) document.getElementById("verAnd").textContent = t.a(PUB.android.version);
-  if (PUB.windows && PUB.android) document.getElementById("novVer").textContent = t.n(PUB.windows.version, PUB.android.version);
+  document.getElementById("verAnd").textContent = t.a(ANDROID_PLAY);   // Android se instala solo desde Google Play: la versión que se muestra es la de Play
+  if (PUB.windows) document.getElementById("novVer").textContent = t.n(PUB.windows.version, ANDROID_PLAY);
 }
 fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(v => {
   PUB = JSON.parse(decodeURIComponent(escape(atob(v.payload))));
@@ -684,43 +712,164 @@ if (activos.length === 0) {
   });
 }
 
-// ---------- Caras de Techi (dibujadas igual que en la app) ----------
-const B = "#1e90ff";
-function eyes(kind) {
-  const L = 52, R = 148;
-  const tall = (x, h = 64, y = 22) => `<rect x="${x - 20}" y="${y}" width="40" height="${h}" rx="16" fill="${B}"/>`;
-  switch (kind) {
-    case "feliz": return `<path d="M${L - 22} 58 Q${L} 26 ${L + 22} 58" stroke="${B}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M${R - 22} 58 Q${R} 26 ${R + 22} 58" stroke="${B}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
-    case "enojado": return tall(L, 50, 34) + tall(R, 50, 34) + `<path d="M${L - 26} 22 L${L + 22} 36" stroke="#fb7185" stroke-width="9" stroke-linecap="round"/><path d="M${R + 26} 22 L${R - 22} 36" stroke="#fb7185" stroke-width="9" stroke-linecap="round"/>`;
-    case "triste": return tall(L, 54, 32) + tall(R, 54, 32) + `<path d="M${L - 22} 30 L${L + 20} 20" stroke="${B}" stroke-width="7" stroke-linecap="round"/><path d="M${R + 22} 30 L${R - 20} 20" stroke="${B}" stroke-width="7" stroke-linecap="round"/><path class="float" d="M${L + 14} 92 q6 10 0 16 q-6 -6 0 -16" fill="#7dd3fc"/>`;
-    case "enamorado": { const h = (x) => `<path class="wig" d="M${x} 74 C${x - 34} 50 ${x - 20} 22 ${x} 40 C${x + 20} 22 ${x + 34} 50 ${x} 74 Z" fill="#f472b6"/>`; return h(L) + h(R); }
-    case "sorprendido": return `<circle cx="${L}" cy="52" r="24" fill="${B}"/><circle cx="${R}" cy="52" r="24" fill="${B}"/>`;
-    case "risa": return `<path d="M${L - 22} 44 L${L + 18} 56 L${L - 22} 68" stroke="${B}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${R + 22} 44 L${R - 18} 56 L${R + 22} 68" stroke="${B}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-    case "gato": return `<path d="M${L - 22} 60 Q${L} 40 ${L + 22} 60" stroke="${B}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M${R - 22} 60 Q${R} 40 ${R + 22} 60" stroke="${B}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M28 18 L44 2 L52 24 Z M172 18 L156 2 L148 24 Z" fill="${B}" opacity=".85"/>`;
-    case "guino": return tall(L) + `<path d="M${R - 22} 56 Q${R} 66 ${R + 22} 56" stroke="${B}" stroke-width="11" fill="none" stroke-linecap="round"/>`;
-    default: return tall(L) + tall(R);
-  }
-}
-function mouth(kind) {
-  const c = "#22d3ee";
-  switch (kind) {
-    case "enojado": return `<path d="M82 114 Q100 104 118 114" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-    case "triste": return `<path d="M84 116 Q100 106 116 116" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-    case "sorprendido": return `<ellipse cx="100" cy="112" rx="9" ry="12" fill="${c}"/>`;
-    case "risa": return `<path d="M76 102 Q100 132 124 102 Z" fill="${c}"/>`;
-    case "gato": return `<path d="M84 106 q8 8 16 0 q8 8 16 0" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    default: return `<path d="M86 106 Q100 118 114 106" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-  }
-}
+// ---------- Caras de Techi: los mismos trazos y movimientos que dibuja la app ----------
+// Colores de Techi (ojos, boca): los mismos de Ajustes › Personalización
+const CARAS_PAL = { azul: ["#1e90ff", "#22d3ee"], celeste: ["#38bdf8", "#7de7ff"], verde: ["#22c55e", "#86efac"], amarillo: ["#facc15", "#fde68a"], naranja: ["#f97316", "#fdba74"], morado: ["#a855f7", "#d8b4fe"], rosado: ["#f472b6", "#fbcfe8"], rojo: ["#ff2d55", "#ff8a80"] };
 const MOODS = [
-  ["feliz", "Feliz", "«muéstrame tu cara de feliz»"], ["enojado", "Enojado", "«ponte enojado»"],
-  ["triste", "Triste", "«cara de triste»"], ["enamorado", "Enamorado", "«cara de enamorado»"],
-  ["sorprendido", "Sorprendido", "«¿y esa cara?»"], ["risa", "Risa", "«jajaja, qué gracioso»"],
-  ["gato", "Gato", "«ponte de gato»"], ["guino", "Guiño", "«guíñame el ojo»"]
+  ["happy", "Feliz", "«muéstrame tu cara de feliz»"], ["sad", "Triste", "«cara de triste»"], ["angry", "Enojado", "«ponte enojado»"],
+  ["surprised", "Sorprendido", "«cara de sorpresa»"], ["love", "Enamorado", "«cara de enamorado»"], ["laugh", "Risa", "«ríete»"],
+  ["wink", "Guiño", "«guíñame el ojo»"], ["tongue", "Lengua", "«saca la lengua»"], ["cat", "Gato", "«haz de gato»"],
+  ["dog", "Perro", "«haz de perro»"], ["boy", "Niño", "«ponte como niño»"], ["girl", "Niña", "«ponte como niña»"],
+  ["bizco", "Bizco", "«ponte bizco»"], ["worried", "Preocupado", "«ponte preocupado»"], ["sleepy", "Dormido", "«hazte el dormido»"],
+  ["music", "Con audífonos", "cuando suena música"], ["dance", "Bailando", "«haz un baile»"], ["juggle", "Malabares", "«haz malabares»"],
+  ["golf", "Golf", "«juega golf»"], ["party", "De fiesta", "el día de tu cumpleaños"]
 ];
-document.getElementById("moods").innerHTML = MOODS.map((m, i) =>
-  `<div class="mood reveal d${i % 4 + 1}"><svg viewBox="0 0 200 130"><g class="wig">${eyes(m[0])}${mouth(m[0])}</g></svg>
-   <div class="lbl">${m[1]}</div><div class="say">${m[2]}</div></div>`).join("");
+const tarjetaCara = (m, i, label, say, on) => `<div class="mood reveal${on ? " on" : ""} d${i % 5 % 4 + 1}"><canvas data-m="${m}" role="img" aria-label="${label}"></canvas><div class="lbl">${label}</div><div class="say">${say}</div></div>`;
+
+const Caras = (() => {
+  const VW = 240, VH = 224, CX = 120, CY = 108, TAU = Math.PI * 2, RAD = Math.PI / 180;
+  let g, col, boca;
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const oscuro = (hex, f) => { const n = parseInt(hex.slice(1), 16); return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * f).toString(16).padStart(2, "0")).join(""); };
+  const caja = (x1, y1, x2, y2, r) => { r = Math.max(0, Math.min(r, (x2 - x1) / 2, (y2 - y1) / 2)); g.beginPath(); g.moveTo(x1 + r, y1); g.arcTo(x2, y1, x2, y2, r); g.arcTo(x2, y2, x1, y2, r); g.arcTo(x1, y2, x1, y1, r); g.arcTo(x1, y1, x2, y1, r); g.closePath(); };
+  const llena = (x1, y1, x2, y2, r, c) => { caja(x1, y1, x2, y2, r); g.fillStyle = c; g.fill(); };
+  const bola = (x, y, r, c) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); };
+  const aro = (x, y, r, w, c) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+  const linea = (x1, y1, x2, y2, w, c) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+  const arco = (x1, y1, x2, y2, ini, barrido, w, c) => { g.beginPath(); g.ellipse((x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / 2, (y2 - y1) / 2, 0, ini * RAD, (ini + barrido) * RAD); g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+  const ovalo = (x1, y1, x2, y2, c, w) => { g.beginPath(); g.ellipse((x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / 2, (y2 - y1) / 2, 0, 0, TAU); if (w) { g.lineWidth = w; g.strokeStyle = c; g.stroke(); } else { g.fillStyle = c; g.fill(); } };
+  const poli = (c, ...p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fillStyle = c; g.fill(); };
+  const corazon = (x, y, t, c) => { g.beginPath(); g.moveTo(x, y + t * .9); g.bezierCurveTo(x - t * 1.4, y - t * .1, x - t * .7, y - t * 1.1, x, y - t * .35); g.bezierCurveTo(x + t * .7, y - t * 1.1, x + t * 1.4, y - t * .1, x, y + t * .9); g.closePath(); g.fillStyle = c; g.fill(); };
+  const brillo = (x, y, rx, ry, c) => { g.save(); g.translate(x, y); g.scale(rx, ry); const d = g.createRadialGradient(0, 0, .35, 0, 0, 1); d.addColorStop(0, rgba(c, .42)); d.addColorStop(1, rgba(c, 0)); g.fillStyle = d; g.fillRect(-1, -1, 2, 2); g.restore(); };
+  const mejilla = (x, y) => { g.save(); g.translate(x, y); g.scale(18, 9); const d = g.createRadialGradient(0, 0, 0, 0, 0, 1); d.addColorStop(0, "rgba(255,120,160,.75)"); d.addColorStop(1, "rgba(255,120,160,0)"); g.fillStyle = d; g.fillRect(-1, -1, 2, 2); g.restore(); };
+  const nota = (x, y, c, a) => { g.globalAlpha = a; bola(x, y, 6, c); g.fillStyle = c; g.fillRect(x + 4, y - 20, 2.5, 20); g.globalAlpha = 1; };
+  const ojo = (x, cy, ew, eh) => { eh = Math.max(eh, 6); const top = cy - eh / 2 - 10; brillo(x + ew / 2, top + eh / 2, ew * .95, eh / 2 + 24, col); llena(x, top, x + ew, top + eh, Math.min(ew, eh) * .42, col); };
+
+  function audifonos(cx, cy, t) {
+    const banda = () => { g.beginPath(); g.moveTo(cx - 95, cy - 30); g.bezierCurveTo(cx - 95, cy - 64, cx - 54, cy - 83, cx, cy - 83); g.bezierCurveTo(cx + 54, cy - 83, cx + 95, cy - 64, cx + 95, cy - 30); };
+    banda(); g.lineWidth = 9; g.strokeStyle = oscuro(col, .62); g.stroke(); banda(); g.lineWidth = 2.5; g.strokeStyle = col; g.stroke();
+    llena(cx - 30, cy - 87, cx + 30, cy - 78, 4.5, oscuro(col, .34));
+    const beat = Math.abs(Math.sin(t / 240));
+    for (const l of [-1, 1]) {
+      llena(Math.min(cx + l * 80, cx + l * 92), cy - 28, Math.max(cx + l * 80, cx + l * 92), cy + 22, 6, oscuro(col, .34));
+      llena(Math.min(cx + l * 87, cx + l * 111), cy - 34, Math.max(cx + l * 87, cx + l * 111), cy + 28, 11, oscuro(col, .78));
+      aro(cx + l * 99, cy - 3, 5.5 + 1.5 * beat, 2.5, rgba(boca, (150 + 105 * beat) / 255));
+    }
+  }
+
+  function pinta(ctx, mood, t, e, pal) {
+    g = ctx; g.lineCap = "round"; g.lineJoin = "round";
+    let cx = CX; const cy = CY;
+    if (mood === "dance") cx += Math.sin(t / 170) * 16;
+    boca = pal[1];
+    col = mood === "angry" ? "#ff486e" : mood === "sad" ? "#6491eb" : mood === "love" || mood === "girl" ? "#ff69b4" : mood === "dog" ? "#ebaa5a" : pal[0];
+    // Travesuras en reposo (solo con la cara feliz), mirada y parpadeo
+    if (mood === "happy" && !e.gag && t > e.nextGag) { const l = ["look", "wink", "squint", "ball", "ball", "music", "lookup"]; e.gag = l[Math.random() * l.length | 0]; e.ini = t; e.fin = t + (e.gag === "ball" ? 5200 : e.gag === "music" ? 4200 : 1400); e.nextGag = e.fin + 4000 + Math.random() * 5000; }
+    if (e.gag && t > e.fin) e.gag = null;
+    const gag = e.gag, gt = gag ? (t - e.ini) / Math.max(1, e.fin - e.ini) : 0;
+    let bx = 0, by = 0;
+    if (gag === "ball") { bx = cx + Math.sin(gt * Math.PI * 3) * 95; by = cy + 92 - Math.abs(Math.sin(gt * Math.PI * 6)) * 60; e.tx = (bx - cx) * .12; e.ty = (by - cy) * .08; }
+    else if (gag === "lookup") { e.tx = 0; e.ty = -10; }
+    else if (gag === "look") { e.tx = gt < .5 ? -12 : 12; e.ty = 0; }
+    else if (t > e.nextLook) { e.tx = (Math.random() - .5) * 14; e.ty = 0; e.nextLook = t + 1800 + Math.random() * 2600; }
+    if (mood === "sleepy") { e.tx = 0; e.ty = 0; }
+    if (mood === "worried") { e.tx = Math.sin(t / 420) * 9; e.ty = 0; }
+    e.x += (e.tx - e.x) * .14; e.y += (e.ty - e.y) * .14;
+    let blink = 1;
+    if (t > e.blink) { const d = t - e.blink; if (d < 160) blink = Math.max(.08, Math.abs(1 - d / 80)); else e.blink = t + 2500 + Math.random() * 3500; }
+    if (mood === "sleepy") blink = .03;
+    let li = blink, ri = blink;
+    if (mood === "wink" || (gag === "wink" && gt > .2 && gt < .8)) ri = .1;
+    if (mood === "sad") { li *= .82; ri *= .82; }
+
+    const ew = 52, gap = 26, eh = 74, lx = cx - gap / 2 - ew + e.x, rx = cx + gap / 2 + e.x, ey = cy + e.y;
+    if (gag === "squint" || mood === "laugh" || mood === "cat" || mood === "dance") {
+      for (const x of [lx, rx]) { linea(x + 4, ey, x + ew / 2, ey - 18, 9, col); linea(x + ew / 2, ey - 18, x + ew - 4, ey, 9, col); }
+    } else if (mood === "surprised") {
+      for (const x of [lx, rx]) { brillo(x + ew / 2, ey - 10, 52, 52, col); bola(x + ew / 2, ey - 10, ew * .56, col); bola(x + ew / 2, ey - 8, ew * .56 * .36, "#000"); }
+    } else if (mood === "love") {
+      const p = 1 + .08 * Math.sin(t / 160);
+      for (const x of [lx, rx]) { brillo(x + ew / 2, ey - 6, 50, 48, col); corazon(x + ew / 2, ey - 6, 30 * p, col); }
+    } else {
+      ojo(lx, ey, ew, eh * li); ojo(rx, ey, ew, eh * ri);
+      const top = ey - eh * li / 2 - 10;
+      if (mood === "sad") { poli("#000", lx + ew + 8, top - 12, lx - 8, top - 12, lx - 8, top + 26); poli("#000", rx - 8, top - 12, rx + ew + 8, top - 12, rx + ew + 8, top + 26); }
+      if (mood === "angry") { poli("#000", lx - 8, top - 12, lx + ew + 8, top - 12, lx + ew + 8, top + 30); poli("#000", rx + ew + 8, top - 12, rx - 8, top - 12, rx - 8, top + 30); }
+      if (mood === "worried") { linea(lx + 4, top - 8, lx + ew - 6, top - 19, 6, col); linea(rx + ew - 4, top - 8, rx + 6, top - 19, 6, col); }
+      if (mood === "girl") { linea(lx, top + 6, lx - 10, top - 6, 4, col); linea(rx + ew, top + 6, rx + ew + 10, top - 6, 4, col); }
+      if (mood === "bizco") { bola(lx + ew * .75, ey, 9, "#000"); bola(rx + ew * .25, ey, 9, "#000"); }
+    }
+
+    // Boca
+    const my = cy + 58, mw = 34;
+    const sonrisa = () => arco(cx - mw / 2, my - 16, cx + mw / 2, my + 10, 25, 130, 6, boca);
+    if (mood === "sleepy") linea(cx - mw / 4, my + 2, cx + mw / 4, my + 2, 6, boca);
+    else if (mood === "worried") { g.beginPath(); g.moveTo(cx - mw / 2, my + 4); g.quadraticCurveTo(cx - mw / 4, my - 4, cx, my + 4); g.quadraticCurveTo(cx + mw / 4, my + 12, cx + mw / 2, my + 4); g.lineWidth = 6; g.strokeStyle = boca; g.stroke(); }
+    else if (mood === "sad") arco(cx - mw / 2, my, cx + mw / 2, my + 22, 200, 140, 6, boca);
+    else if (mood === "angry") { g.beginPath(); g.moveTo(cx - mw / 2, my + 4); g.lineTo(cx - mw / 4, my - 2); g.lineTo(cx, my + 4); g.lineTo(cx + mw / 4, my - 2); g.lineTo(cx + mw / 2, my + 4); g.lineWidth = 6; g.strokeStyle = boca; g.stroke(); }
+    else if (mood === "surprised") ovalo(cx - 10, my - 12, cx + 10, my + 14, boca, 6);
+    else if (mood === "tongue" || mood === "dog") { sonrisa(); const w = Math.sin(t / 100) * 4; llena(cx - 9 + w, my + 6, cx + 9 + w, my + 30, 9, "#eb6e8c"); }
+    else if (mood === "cat") { arco(cx - mw / 2, my - 10, cx, my + 10, 0, 180, 6, boca); arco(cx, my - 10, cx + mw / 2, my + 10, 0, 180, 6, boca); }
+    else if (gag === "music") ovalo(cx - mw / 4, my - 8, cx + mw / 4, my + 8, boca, 6);
+    else sonrisa();
+
+    // Detalles de cada cara
+    if (mood === "worried") { const p = (t % 1500) / 1500, dx = rx + ew + 16, dy = cy - 52 + p * 30, c = `rgba(130,200,255,${.92 * (1 - p * .7)})`; bola(dx, dy, 6, c); poli(c, dx - 5.4, dy - 2.6, dx, dy - 15, dx + 5.4, dy - 2.6); }
+    else if (mood === "sad") { const p = (t % 1600) / 1600; bola(lx + ew * .7, cy + 30 + p * 50, 6, `rgba(130,200,255,${.9 * (1 - p * .6)})`); }
+    else if (mood === "angry") for (let i = 0; i < 3; i++) { const p = ((t + i * 400) % 1200) / 1200; bola(cx + 90 + i * 8, cy - 70 - p * 30, 6 + p * 7, `rgba(220,225,235,${.55 * (1 - p)})`); }
+    else if (mood === "love") for (let i = 0; i < 3; i++) { const p = ((t + i * 700) % 2100) / 2100; corazon(cx - 90 + i * 90, cy + 80 - p * 150, 9, `rgba(255,110,170,${.8 * (1 - p)})`); }
+    else if (mood === "dog") {
+      const w = Math.sin(t / 260) * 4;
+      for (const [px, x1, ang] of [[lx - 14, lx - 30, 18 + w], [rx + ew + 14, rx + ew, -18 - w]]) { g.save(); g.translate(px, cy - 50); g.rotate(ang * RAD); g.translate(-px, -(cy - 50)); llena(x1, cy - 56, x1 + 30, cy + 26, 15, "#96643c"); g.restore(); }
+      ovalo(cx - 11, cy + 30, cx + 11, cy + 44, "#281e1e");
+    } else if (mood === "cat") {
+      const w = Math.sin(t / 420) * 3;
+      poli(col, lx - 6, cy - 44, lx + 4 + w, cy - 89, lx + ew * .62, cy - 49); poli(col, rx + ew + 6, cy - 44, rx + ew - 4 - w, cy - 89, rx + ew * .38, cy - 49);
+      poli("#ff96af", cx - 9, cy + 30, cx + 9, cy + 30, cx, cy + 42);
+      for (let i = -1; i <= 1; i++) { linea(cx - 40, my + i * 7 - 2, cx - 100, my + i * 14 - 4, 3, boca); linea(cx + 40, my + i * 7 - 2, cx + 100, my + i * 14 - 4, 3, boca); }
+    } else if (mood === "boy") { llena(lx - 4, cy - 89, rx + ew + 4, cy - 55, 17, "#0078ff"); llena(rx, cy - 61, rx + ew + 34, cy - 51, 5, "#005ad2"); }
+    else if (mood === "girl") { const x = rx + ew + 6, y = cy - 70; poli("#ff5aa0", x, y, x - 24, y - 15, x - 24, y + 15); poli("#ff5aa0", x, y, x + 24, y - 15, x + 24, y + 15); mejilla(lx + ew * .35, cy + 46); mejilla(rx + ew * .65, cy + 46); }
+
+    if (gag === "ball") { bola(bx, by, 11, "#ffc440"); bola(bx - 3.5, by - 3.5, 3.2, "rgba(255,255,255,.6)"); }
+    if (mood === "music") audifonos(cx, cy, t);
+    if (mood === "music" || gag === "music") for (let i = 0; i < 2; i++) { const p = ((t / 1200) + i * .5) % 1, fon = mood === "music"; nota(fon ? cx + (i ? 102 : -108) : cx + (i ? 98 : 80), fon ? cy - 42 - p * 32 : cy - 10 - p * 60, boca, 1 - p); }
+    if (mood === "sleepy") for (let i = 0; i < 3; i++) { const p = ((t / 2400) + i / 3) % 1; g.globalAlpha = .9 * (1 - p); g.fillStyle = boca; g.font = `bold ${14 + 8 * p}px sans-serif`; g.fillText("z", cx + 62 + 16 * p, cy - 10 - 70 * p); g.globalAlpha = 1; }
+    if (mood === "juggle") for (let i = 0; i < 3; i++) { const a = t / 520 + i * TAU / 3, x = cx + Math.cos(a) * 60, y = cy - 64 + Math.sin(a) * 12 - Math.abs(Math.sin(a * .5)) * 6; bola(x, y, 8, ["#ffc440", "#ff69b4", "#5ac8ff"][i]); bola(x - 3, y - 3, 2.6, "rgba(255,255,255,.6)"); }
+    if (mood === "golf") {
+      const p = (t % 2800) / 2800, px = cx - 66, py = cy + 36, a = p < .35 ? (-130 + 150 * (p / .35)) * RAD : (20 - 20 * Math.min(1, (p - .35) / .2)) * RAD;
+      linea(px, py, px + Math.sin(a) * 70, py + Math.cos(a) * 70, 5, "rgba(255,255,255,.92)");
+      if (p < .35) bola(cx - 48, cy + 100, 8, "#fff"); else { const u = Math.min(1, (p - .35) / .65); bola(cx - 48 + u * 150, cy + 100 - 150 * 4 * u * (1 - u), 8, "#fff"); }
+      llena(cx - 70, cy + 104, cx + 100, cy + 110, 3, "#22c55e");
+    }
+    if (mood === "dance") for (let i = 0; i < 3; i++) { const p = ((t / 1000) + i * .33) % 1; nota(cx + (i % 2 ? 96 : -96), cy + 10 - p * 70, boca, 1 - p); }
+    if (mood === "party") {
+      poli("#ff69b4", cx, cy - 81, cx - 28, cy - 44, cx + 28, cy - 44); bola(cx, cy - 83, 7, "#ffd65a");
+      for (let i = 0; i < 10; i++) { const p = ((t / 1500) + i * .17) % 1, x = cx + (i % 2 ? 1 : -1) * (28 + (i * 13) % 96); g.globalAlpha = 1 - p * .7; g.fillStyle = ["#ff69b4", "#5ac878", "#ffd65a", "#5aaaff"][i % 4]; g.fillRect(x, cy - 70 + p * 150, 6, 6); g.globalAlpha = 1; }
+    }
+  }
+
+  // Solo se animan las caras que están a la vista (unos 30 cuadros por segundo)
+  const quietas = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vistas = new Set(), estado = new WeakMap();
+  let color = "azul", ultimo = 0, rueda = 0;
+  const nuevo = () => ({ x: 0, y: 0, tx: 0, ty: 0, blink: performance.now() + 1500 + Math.random() * 3500, nextLook: 0, gag: null, ini: 0, fin: 0, nextGag: performance.now() + 2500 });
+  function cuadro(c, t) {
+    const ancho = c.clientWidth; if (!ancho) return;
+    const w = Math.round(ancho * Math.min(2, window.devicePixelRatio || 1)), h = Math.round(w * VH / VW);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const ctx = c.getContext("2d"); ctx.setTransform(w / VW, 0, 0, w / VW, 0, 0); ctx.clearRect(0, 0, VW, VH);
+    if (!estado.has(c)) estado.set(c, nuevo());
+    pinta(ctx, c.dataset.m, quietas ? 650 : t, estado.get(c), CARAS_PAL[color] || CARAS_PAL.azul);
+  }
+  function ciclo(t) { rueda = vistas.size && !quietas ? requestAnimationFrame(ciclo) : 0; if (t - ultimo < 32) return; ultimo = t; vistas.forEach(c => cuadro(c, t)); }
+  const ojeador = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(x => { if (x.isIntersecting) { vistas.add(x.target); cuadro(x.target, performance.now()); } else vistas.delete(x.target); }); if (!rueda && vistas.size && !quietas) rueda = requestAnimationFrame(ciclo); }, { rootMargin: "80px" }) : null;
+  return {
+    montar() { if (ojeador) { ojeador.disconnect(); vistas.clear(); } document.querySelectorAll("#moods canvas").forEach(c => { if (ojeador) ojeador.observe(c); else cuadro(c, 650); }); },
+    color(c) { color = c; const t = performance.now(); (ojeador ? vistas : document.querySelectorAll("#moods canvas")).forEach(el => cuadro(el, t)); }
+  };
+})();
+document.getElementById("moods").innerHTML = MOODS.map((m, i) => tarjetaCara(m[0], i, m[1], m[2])).join("");
+Caras.montar();
 
 // ---------- Funciones ----------
 const ic = (path, a, b) => `<span class="ico" style="background:linear-gradient(135deg,${a},${b})"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -732,7 +881,7 @@ const FEATS = [
   [ic('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>', "#38bdf8", "#0284c7"), "Llamadas y WhatsApp", "Escribe y llama a tus contactos. Si no tiene el número, te lo pide una vez y lo recuerda.", "«Mándale un mensaje a mamá que llego tarde»"],
   [ic('<path d="M12 2 2 22h20L12 2z"/><path d="M12 9v5M12 18h.01"/>', "#fb7185", "#e11d48"), "Emergencias y hogar", "Qué hacer si huele a gas, si tiembla, una quemadura, un baño tapado o una mancha difícil.", "«¿Qué hago si huele a gas?»"],
   [ic('<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>', "#fbbf24", "#d97706"), "Humor y conversación", "Chistes, opiniones, gustos propios y respuestas distintas cada vez. Nunca suena a robot.", "«Me gustan las cachapas, ¿a ti?»"],
-  [ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', "#22d3ee", "#0891b2"), "Privacidad por diseño", "De fábrica, tu voz se entiende dentro de tu equipo, sin internet, en el PC y en Android. El motor en la nube es opcional y solo se activa si tú lo aceptas. Sin cuentas, sin anuncios y sin rastreo: tus datos se guardan solo en tu equipo y los puedes borrar cuando quieras.", "Sin registro ni almacenamiento en la nube"],
+  [ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', "#22d3ee", "#0891b2"), "Privacidad por diseño", "De fábrica, tu voz se entiende dentro de tu equipo, sin internet, en el PC y en Android. El motor en la nube es opcional y solo se activa si tú lo aceptas. Sin cuentas: tus datos se guardan solo en tu equipo y los puedes borrar cuando quieras. La versión de Google Play mostrará anuncios, que TechiPro quita.", "Sin registro ni almacenamiento en la nube"],
   [ic('<path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 3 6v3h8v-3c1-1 3-3 3-6a7 7 0 0 0-7-7z"/><path d="M9 21h6"/>', "#c4b5fd", "#7c3aed"), "IA propia, en PC y Android", "Techi trae su propia IA gratuita que funciona en tu equipo, sin internet: entiende frases mal dichas o mal oídas y conversa de lo que quieras. Se descarga sola la primera vez. Créditos: llama.cpp (MIT) y Qwen3 / Qwen2.5 (Apache 2.0).", "«Abre el wasá» → abre WhatsApp"],
   [ic('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>', "#fda4af", "#e11d48"), "Doctor de tu PC", "Detecta programas congelados y los cierra, drivers con fallas, pantallazos azules y su causa, virus y qué juego calienta tu equipo. Te pregunta antes de arreglar.", "«Diagnostica mi PC»"],
   [ic('<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/>', "#86efac", "#16a34a"), "Modo niños", "Con un PIN que tú creas: más juguetón, y bloquea apagar, borrar, mensajes y contenido para adultos.", "Juegos, trivia y adivinanzas"],
@@ -828,14 +977,22 @@ setInterval(() => { li = (li + 1) % lines.length; document.getElementById("bubbl
   const pick = document.getElementById("cpick"), view = document.getElementById("cview");
   if (!pick || !view) return;
   const btns = [...pick.querySelectorAll("button")];
-  const imgs = c => ({ cCap: "img/colores/capsula_" + c + ".png", cPc: "img/colores/pc_" + c + ".png", cAnd1: "img/colores/android_capsula_" + c + ".jpg", cAnd2: "img/colores/android_" + c + ".jpg" });
+  const imgs = c => ({ cCap: "img/colores/capsula_" + c + ".webp", cPc: "img/colores/pc_" + c + ".webp", cAnd1: "img/colores/android_capsula_" + c + ".webp", cAnd2: "img/colores/android_" + c + ".webp" });
   const alts = { cCap: "Cápsula de Techi en el escritorio", cPc: "Techi en el computador", cAnd1: "Cápsula de Techi en Android", cAnd2: "Techi en Android" };
-  let preloaded = false;
-  const preload = () => { if (preloaded) return; preloaded = true; btns.forEach(b => Object.values(imgs(b.dataset.c)).forEach(u => { const i = new Image(); i.src = u; })); };
+  // Cada color se baja recién cuando apuntas a su botón (antes se bajaban las 28 imágenes de una vez)
+  const listos = new Set();
+  const preload = b => { const c = b.dataset.c; if (listos.has(c)) return; listos.add(c); Object.values(imgs(c)).forEach(u => { const i = new Image(); i.src = u; }); };
+  const tinte = c => {
+    const hex = btns.find(b => b.dataset.c === c).style.getPropertyValue("--c"), root = document.documentElement.style;
+    root.setProperty("--blue", hex); root.setProperty("--onblue", /celeste|verde|amarillo|rosado/.test(c) ? "#06101f" : "#fff");
+    try { localStorage.setItem("techi.color", c); } catch (e) {}
+    Caras.color(c);
+  };
   const choose = (b, focus) => {
     btns.forEach(x => { const on = x === b; x.setAttribute("aria-checked", on); x.tabIndex = on ? 0 : -1; });
     if (focus) b.focus();
     const c = b.dataset.c, name = b.textContent.trim().toLowerCase(), set = imgs(c);
+    tinte(c);
     view.classList.add("swap");
     let left = 4;
     Object.keys(set).forEach(id => {
@@ -846,13 +1003,15 @@ setInterval(() => { li = (li + 1) % lines.length; document.getElementById("bubbl
   };
   btns.forEach((b, i) => {
     b.addEventListener("click", () => choose(b));
-    b.addEventListener("pointerenter", preload);
+    b.addEventListener("pointerenter", () => preload(b));
     b.addEventListener("keydown", e => {
       const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
       if (d) { e.preventDefault(); choose(btns[(i + d + btns.length) % btns.length], true); }
     });
   });
-  if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { preload(); o.disconnect(); } }, { rootMargin: "300px" }).observe(view);
+  try { const g = localStorage.getItem("techi.color"), b = btns.find(x => x.dataset.c === g); if (b && g !== "azul") choose(b); } catch (e) {}
+  // Animaciones en pausa mientras su bloque no está a la vista (menos trabajo para el equipo y la batería)
+  if ("IntersectionObserver" in window) { const quieto = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("pausa", !e.isIntersecting)), { rootMargin: "100px" }); document.querySelectorAll(".stage, #phone, .moods, .coffee").forEach(el => quieto.observe(el)); }
 })();
 
 // ---------- v6.3.6 · Página en español, English y português ----------
@@ -866,11 +1025,38 @@ const TR = [
   ["Techi te escucha, te habla con voz natural", "Techi listens, talks back with a natural voice, looks after your computer, reminds you of things, plays music and makes you laugh. Best of all, your voice is understood on your own device and never goes to the internet.", "O Techi escuta você, fala com voz natural, cuida do seu computador, lembra você das coisas, toca música e tira uma risada. E o melhor: sua voz é entendida no seu próprio aparelho e nunca vai para a internet."],
   ["⬇ Descargar para Windows", "⬇ Download for Windows", "⬇ Baixar para Windows"], ["Descargar para Windows", "Download for Windows", "Baixar para Windows"],
   ["Descargar para Android", "Download for Android", "Baixar para Android"],
-  ["Gratis por ahora", "<b>Free</b> for now", "<b>Grátis</b> por enquanto"], ["Sin suscripción", "<b>No subscription</b>", "<b>Sem assinatura</b>"],
-  ["Tu voz no sale de tu equipo", "Your voice <b>stays</b> on your device", "Sua voz <b>não sai</b> do seu aparelho"], ["15 caras distintas", "<b>15</b> different faces", "<b>15</b> rostos diferentes"],
+  ["Gratis para usar", "<b>Free</b> to use", "<b>Grátis</b> para usar"], ["En Google Play: con anuncios", "On Google Play: <b>with ads</b>", "No Google Play: <b>com anúncios</b>"],
+  ["Muy pronto en Android", "Coming soon to Android", "Em breve no Android"],
+  ["Techi acompaña, aconseja y enseña, incluso sin internet.", "Techi keeps you company, advises and teaches, even offline.", "O Techi acompanha, aconselha e ensina, até sem internet."],
+  ["La nueva versión para Android está en pruebas", "The new Android version is being tested before reaching Google Play. This is what it brings.", "A nova versão para Android está em testes antes de chegar ao Google Play. É isto que ela traz."],
+  ["Compañía que sigue el hilo", "Company that follows along", "Companhia que acompanha a conversa"],
+  ["Le cuentas que tuviste un mal día", "Tell it you had a bad day: it asks what happened, remembers the topic (work, studies, family…) and offers to breathe together, play music or tell a joke. If you mention hurting yourself, it points you to people who can help.", "Conte que teve um dia ruim: ele pergunta o que houve, lembra o assunto (trabalho, estudos, família…) e propõe respirar juntos, tocar música ou contar uma piada. Se você falar em se machucar, ele indica a quem recorrer."],
+  ["Un técnico en el bolsillo", "A technician in your pocket", "Um técnico no bolso"],
+  ["Consolas, mandos, celulares", "Consoles, controllers, phones, laptops, desktop PCs and monitors: stick drift, overheating, no picture, not charging, building a PC… Clear, safe steps, and it tells you when to see a technician.", "Consoles, controles, celulares, notebooks, PCs e monitores: drift no analógico, aquecimento, sem imagem, não carrega, montar um PC… Passos claros e seguros, e avisa quando é caso de técnico."],
+  ["Mini clases de idiomas", "Mini language lessons", "Miniaulas de idiomas"],
+  ["Lecciones cortas con práctica", "Short lessons with practice and feedback, a word of the day and everyday phrases in English, Spanish and Portuguese.", "Lições curtas com prática e correção, palavra do dia e frases do cotidiano em inglês, espanhol e português."],
+  ["Bienvenida a tu manera", "A welcome your way", "Boas-vindas do seu jeito"],
+  ["La primera vez eliges idioma", "The first time you pick your language and Techi asks your name, birthday and city, followed by a short 7-step tour.", "Na primeira vez você escolhe o idioma e o Techi pergunta seu nome, aniversário e cidade, com um tour curto de 7 passos."],
+  ["Un widget que no te saca", "A widget that keeps you on your screen", "Um widget que não tira você da tela"],
+  ["Escríbele o toca el micrófono", "Type or tap the mic right from your home screen: Techi answers in a small panel without opening the app. Great if you don't use the capsule.", "Escreva ou toque no microfone na tela inicial: o Techi responde num painel pequeno, sem abrir o app. Ideal se você não usa a cápsula."],
+  ["⭐ TechiPro (opcional)", "⭐ TechiPro (optional)", "⭐ TechiPro (opcional)"], ["En Google Play", "On Google Play", "No Google Play"],
+  ["Sin anuncios.", "No ads.", "Sem anúncios."],
+  ["Instálalo desde Google Play", "Install it from Google Play and tap <b>Open</b>.", "Instale pelo Google Play e toque em <b>Abrir</b>."],
+  ["Se actualiza solo desde Google Play", "It updates itself from Google Play. It brings its own ear and AI engine; the AI (0.5 to 1.1 GB) downloads itself over Wi-Fi.", "Atualiza sozinho pelo Google Play. Traz seu próprio ouvido e motor de IA; a IA (0,5 a 1,1 GB) se baixa sozinha pelo Wi-Fi."],
+  ["Disponible en Google Play", "Get it on Google Play", "Disponível no Google Play"],
+  ["Gratis, con anuncios. TechiPro los quita.", "Free, with ads. TechiPro removes them.", "Grátis, com anúncios. O TechiPro os remove."],
+  ["En la versión de Google Play verás", "The Google Play version shows ads; in Boy mode and Girl mode they are kid-friendly and not personalized. TechiPro removes them.", "A versão do Google Play mostra anúncios; no Modo menino e no Modo menina são adequados para crianças e sem personalização. O TechiPro os remove."],
+  ["3 colores gratis (azul, amarillo y verde)", "3 free colors (blue, yellow and green), Boy mode and Girl mode with their own faces, and smart diagnostics for your phone.", "3 cores grátis (azul, amarelo e verde), Modo menino e Modo menina com seus próprios rostos e diagnóstico inteligente do celular."],
+  ["IA inteligente sin límite diario.", "Smart AI with no daily limit.", "IA inteligente sem limite diário."],
+  ["Diagnóstico profundo: temperatura", "Deep diagnosis: temperature curves, thermal paste, battery and how healthy your phone is.", "Diagnóstico profundo: curvas de temperatura, pasta térmica, bateria e a saúde do celular."],
+  ["Comandos avanzados, como organizar", "Advanced commands, such as organizing your screens with one tap.", "Comandos avançados, como organizar suas telas com um toque."],
+  ["Los 5 colores extra", "The 5 extra colors: light blue, orange, purple, pink and red.", "As 5 cores extras: azul-claro, laranja, roxo, rosa e vermelho."],
+  ["3 días de prueba gratis; se cancela", "3-day free trial; cancel anytime on Google Play. Monthly $4.99 USD (CLP $4,900) or yearly $44.99 USD (CLP $44,900); on Google Play you see the price in your currency.", "3 dias de teste grátis; cancele quando quiser no Google Play. Mensal US$ 4,99 (CLP $4.900) ou anual US$ 44,99 (CLP $44.900); no Google Play você vê o preço na sua moeda."],
+  ["Techi es gratis para usar todos los días", "Techi is free to use every day, with a daily quota of queries to the smart server. TechiPro, an optional subscription on the Google Play version ($4.99 USD a month or $44.99 USD a year, CLP $4,900 / $44,900, with a 3-day free trial), removes that limit and the ads and adds advanced features. The Google Play version shows ads; with TechiPro you see none.", "O Techi é grátis para usar todo dia, com uma cota diária de consultas ao servidor inteligente. O TechiPro, assinatura opcional na versão do Google Play (US$ 4,99 por mês ou US$ 44,99 por ano, CLP $4.900 / $44.900, com 3 dias de teste grátis), tira esse limite e os anúncios e adiciona funções avançadas. A versão do Google Play mostra anúncios; com o TechiPro você não vê nenhum."],
+  ["Tu voz no sale de tu equipo", "Your voice <b>stays</b> on your device", "Sua voz <b>não sai</b> do seu aparelho"], ["20 caras distintas", "<b>20</b> different faces", "<b>20</b> rostos diferentes"],
   ["Personalidad", "Personality", "Personalidade"],
   ["Expresivo, cercano y con carácter propio.", "Expressive, friendly and full of character.", "Expressivo, próximo e com personalidade própria."],
-  ["Techi acompaña cada conversación con 15", "Techi brings 15 expressions to every conversation to show how it feels. Just ask —“show me your happy face”, “be a cat”— and it answers with the right expression.", "O Techi acompanha cada conversa com 15 expressões que mostram o seu humor. É só pedir —«mostra sua cara de feliz», «vira gato»— e ele responde com a expressão certa."],
+  ["Estas son sus caras, con los mismos", "These are its faces, with the same strokes and movements as the app. Ask for any of its 15 expressions —“show me your happy face”, “be a cat”— or one of its animations: headphones when music is playing, dancing, juggling, golf and a party hat on your birthday.", "Estas são as caras dele, com os mesmos traços e movimentos do app. Peça qualquer uma das 15 expressões —«mostra sua cara de feliz», «vira gato»— ou uma das animações: fones quando toca música, dança, malabares, golfe e chapéu de festa no seu aniversário."],
   ["Le hablas como a una persona.", "Talk to it like a person.", "Você fala com ele como com uma pessoa."],
   ["No hace falta aprenderse comandos", "No commands to memorize: it understands many ways of saying the same thing, and if the mic mishears, it guesses what you meant.", "Não precisa decorar comandos: ele entende muitas formas de dizer a mesma coisa e, se o microfone ouvir mal, adivinha o que você quis dizer."],
   ["¿Para qué sirve?", "What is it for?", "Para que serve?"], ["Qué le puedes pedir.", "What you can ask.", "O que você pode pedir."],
@@ -888,11 +1074,10 @@ const TR = [
   ["¿Más voces gratis?", "More free voices? <b>More phone voices</b> › Google engine › Install voice data.", "Mais vozes grátis? <b>Mais vozes do celular</b> › Motor do Google › Instalar dados de voz."],
   ["Diseño", "Design", "Design"],
   ["En tu escritorio y en tu bolsillo.", "On your desktop and in your pocket.<br>In your color.", "Na sua área de trabalho e no seu bolso.<br>Da sua cor."],
-  ["Así se ve Techi en el PC y en el celular.", "This is Techi on PC and on the phone. Pick one of its seven colors and its eyes, the capsule, the buttons and the chat change with you. In Settings › Personalization or by voice: “Techi, turn green”.", "Assim é o Techi no PC e no celular. Escolha uma das sete cores e os olhos, a cápsula, os botões e o chat mudam com você. Em Ajustes › Personalização ou pela voz: «Techi, fica verde»."],
+  ["Así se ve Techi en el PC y en el celular.", "This is Techi on PC and on the phone. Pick one of its eight colors and its eyes, the capsule, the buttons and the chat change with you. In Settings › Personalization or by voice: “Techi, turn green”.", "Assim é o Techi no PC e no celular. Escolha uma das oito cores e os olhos, a cápsula, os botões e o chat mudam com você. Em Ajustes › Personalização ou pela voz: «Techi, fica verde»."],
   ["Azul", "<i></i>Blue", "<i></i>Azul"], ["Celeste", "<i></i>Light blue", "<i></i>Celeste"], ["Verde", "<i></i>Green", "<i></i>Verde"], ["Amarillo", "<i></i>Yellow", "<i></i>Amarelo"],
-  ["Naranja", "<i></i>Orange", "<i></i>Laranja"], ["Morado", "<i></i>Purple", "<i></i>Roxo"], ["Rosado", "<i></i>Pink", "<i></i>Rosa"],
+  ["Naranja", "<i></i>Orange", "<i></i>Laranja"], ["Morado", "<i></i>Purple", "<i></i>Roxo"], ["Rosado", "<i></i>Pink", "<i></i>Rosa"], ["Rojo", "<i></i>Red", "<i></i>Vermelho"],
   ["En tu computador", "On your computer", "No seu computador"], ["En tu teléfono", "On your phone", "No seu celular"],
-  ["Sin rojo: ese color queda", "No red: that color is reserved for alerts.", "Sem vermelho: essa cor fica reservada para os alertas."],
   ["Siempre a un toque.", "Always one tap away.", "Sempre a um toque."],
   ["En el teléfono, Techi se esconde", "On the phone, Techi hides in a capsule at the top of your screen. Tap it, it opens, listens and hides again. From any app.", "No celular, o Techi se esconde numa cápsula no topo da tela. Você toca, ela se abre, escuta e se esconde de novo. De qualquer app."],
   ["Una sola cara a la vez: la grande", "One face at a time: the big one when you open Techi and the capsule only when you leave. Uses less battery and answers instantly.", "Um rosto de cada vez: o grande quando você abre o Techi e a cápsula só quando você sai. Gasta menos bateria e responde na hora."],
@@ -920,7 +1105,7 @@ const TR = [
   ["☕ Invitar un café a Techi (Ko-fi)", "☕ Buy Techi a coffee (Ko-fi)", "☕ Pagar um café ao Techi (Ko-fi)"],
   ["☕ Muy pronto podrás invitarle un café", "☕ Coming soon: buy it a coffee", "☕ Em breve: pague um café"],
   ["Actualizaciones", "Updates", "Atualizações"], ["Lo nuevo en Techi.", "What's new in Techi.", "O que há de novo no Techi."],
-  ["Versión 6.3.8 para Windows y 1.9.7 para Android.", "Version 6.3.8 for Windows and 1.9.7 for Android.", "Versão 6.3.8 para Windows e 1.9.7 para Android."],
+  ["Versión 6.3.9 para Windows y 1.11.0 para Android.", "Version 6.3.9 for Windows and 1.11.0 for Android.", "Versão 6.3.9 para Windows e 1.11.0 para Android."],
   ["Techi se actualiza solo: no tienes", "Techi updates itself: you don't need to download it again.", "O Techi se atualiza sozinho: você não precisa baixá-lo de novo."],
   ["🌎 Español, English y Português", "🌎 Español, English and Português", "🌎 Español, English e Português"],
   ["Techi ahora te entiende y te responde", "Techi now understands and answers you in Spanish, English or Portuguese: the screens, its voice, the commands (“abre WhatsApp”, “open WhatsApp”, “abra o WhatsApp”) and the conversation. Choose it in Settings › Language.", "Agora o Techi entende e responde em espanhol, inglês ou português: as telas, a voz, os comandos («abre WhatsApp», «open WhatsApp», «abra o WhatsApp») e a conversa. Escolha em Ajustes › Idioma."],
@@ -953,7 +1138,7 @@ const TR = [
   ["Sin internet, Techi sigue funcionando con su motor local.", "Offline, Techi keeps working with its local engine. The device's AI only loads when you need it and is released after 2 minutes without use, so it doesn't waste memory, heat or battery.", "Sem internet, o Techi continua funcionando com o motor local. A IA do aparelho só carrega quando você precisa e é liberada depois de 2 minutos sem uso, para não gastar memória, temperatura nem bateria."],
   ["Gratis para usar todos los días.", "Free to use every day.", "Grátis para usar todos os dias."],
   ["🎁 Gratis", "🎁 Free", "🎁 Grátis"], ["Disponible hoy", "Available today", "Disponível hoje"],
-  ["Una cuota diaria con el servidor inteligente", "A daily quota with the smart server so anyone can try it and use it every day (today: 20 smart queries and 150 voice commands per device).", "Uma cota diária com o servidor inteligente para qualquer pessoa testar e usar todo dia (hoje: 20 consultas inteligentes e 150 comandos de voz por aparelho)."],
+  ["Una cuota diaria con el servidor inteligente", "A daily quota with the smart server so anyone can try it and use it every day (today: 10 smart queries and 150 voice commands per device).", "Uma cota diária com o servidor inteligente para qualquer pessoa testar e usar todo dia (hoje: 10 consultas inteligentes e 150 comandos de voz por aparelho)."],
   ["En Ajustes › Conexión IA ves cuántas te quedan.", "In Settings › AI connection you can see how many you have left.", "Em Ajustes › Conexão de IA você vê quantas restam."],
   ["Si se acaba la cuota del día", "If the day's quota runs out, Techi keeps working with its local AI and gets new queries the next day.", "Se a cota do dia acabar, o Techi continua funcionando com a IA local e no dia seguinte volta a ter consultas."],
   ["⭐ Pro / Plus", "⭐ Pro / Plus", "⭐ Pro / Plus"], ["Próximamente", "Coming soon", "Em breve"],
@@ -962,7 +1147,7 @@ const TR = [
   ["Te avisaremos en esta página y en Instagram", "We'll let you know on this page and on Instagram @techsolutions.valpo when it's available.", "Vamos avisar nesta página e no Instagram @techsolutions.valpo quando estiver disponível."],
   ["Preguntas frecuentes", "Frequently asked questions", "Perguntas frequentes"],
   ["¿Techi me espía, graba", "Does Techi spy on me, record what I say or steal my data?", "O Techi me espiona, grava o que eu digo ou rouba meus dados?"],
-  ["No. Techi solo espera su nombre", "No. Techi only waits for its name, “Techi”, and that happens on your device: your voice becomes text right there and the audio is never saved or sent. No accounts, no ads, no tracking, and TechSolutions.valpo has no servers to store your conversations. It only uses the internet when you ask for something that needs it: weather, Wikipedia, a map or checking for updates. If you want it to stop listening, say “Techi, rest” and it fully releases the microphone.", "Não. O Techi só espera o próprio nome, «Techi», e isso acontece no seu aparelho: sua voz vira texto ali mesmo e o áudio não é salvo nem enviado. Não tem contas, anúncios nem rastreamento, e a TechSolutions.valpo não tem servidores para guardar suas conversas. Só usa a internet quando você pede algo que precisa dela: clima, Wikipédia, um mapa ou procurar atualizações. Se quiser que ele não escute nada, diga «Techi, descansa» e ele solta o microfone por completo."],
+  ["No. Techi solo espera su nombre", "No. Techi only waits for its name, “Techi”, and that happens on your device: your voice becomes text right there and the audio is never saved or sent. No account needed, and TechSolutions.valpo has no servers to store your conversations. The Google Play version will show Google ads (none with TechiPro); the privacy policy explains what data they use. It only uses the internet when you ask for something that needs it: weather, Wikipedia, a map or checking for updates. If you want it to stop listening, say “Techi, rest” and it fully releases the microphone.", "Não. O Techi só espera o próprio nome, «Techi», e isso acontece no seu aparelho: sua voz vira texto ali mesmo e o áudio não é salvo nem enviado. Não pede conta, e a TechSolutions.valpo não tem servidores para guardar suas conversas. A versão do Google Play vai mostrar anúncios do Google (com o TechiPro não aparecem); a política de privacidade explica quais dados eles usam. Só usa a internet quando você pede algo que precisa dela: clima, Wikipédia, um mapa ou procurar atualizações. Se quiser que ele não escute nada, diga «Techi, descansa» e ele solta o microfone por completo."],
   ["¿Qué inteligencia artificial usa?", "Which AI does it use? Is it ChatGPT or Gemini?", "Que inteligência artificial ele usa? É o ChatGPT ou o Gemini?"],
   ["No es ChatGPT ni Gemini.", "It's not ChatGPT or Gemini. Out of the box nothing goes to the cloud; only if you turn on the optional cloud engine do the audio and text of your requests go through the TechSolutions.valpo server and the Groq AI service to understand you, without being stored. Techi's conversations and commands are written by hand, and it understands meaning with a light model built into the app. To listen and speak it uses free, open-source components that run on your device, offline (credits and licenses come with the app). On PC and Android it also brings its own AI (Qwen3 and Qwen2.5 by Alibaba Cloud, free under the Apache 2.0 license, with llama.cpp): it downloads itself the first time (on the phone, over Wi-Fi), picks a compact model your device can run without heating up (up to Qwen3 1.7B), loads only when needed and works offline.", "Não é o ChatGPT nem o Gemini. De fábrica nada vai para a nuvem; só se você ativar o motor na nuvem (opcional) o áudio e o texto dos seus pedidos passam pelo servidor da TechSolutions.valpo e pelo serviço de IA Groq para entender você, sem ficar guardados. As conversas e os comandos do Techi foram escritos à mão, e ele entende o significado com um modelo leve que vem dentro do app. Para ouvir e falar usa componentes gratuitos e de código aberto que funcionam no seu aparelho, sem internet (os créditos e licenças vêm com o app). No PC e no Android ele também traz sua própria IA (Qwen3 e Qwen2.5 da Alibaba Cloud, gratuitas, licença Apache 2.0, com llama.cpp): ela se baixa sozinha na primeira vez (no celular, pelo Wi-Fi), escolhe um modelo compacto que seu aparelho roda sem esquentar (até Qwen3 1.7B), carrega só quando precisa e funciona sem internet."],
   ["¿Puedo usar Techi junto con Gemini", "Can I use Techi alongside Gemini, Siri or another assistant?", "Posso usar o Techi junto com o Gemini, a Siri ou outro assistente?"],
@@ -984,7 +1169,7 @@ const TR = [
   ["Techi no me escucha en el PC", "Techi can't hear me on my PC", "O Techi não me escuta no PC"],
   ["Primero actualiza a la versión 6.3.4", "First update to version 6.3.4 or newer: it fixes the most common case, when your user name or folder has accents or “ñ”. Then open Techi › Settings › Voice &amp; activation › “Check and repair my ear” (or type “why can't you hear me?”) and Techi checks and fixes itself. Other causes: 1) you opened Techi from inside the ZIP: right-click the ZIP › “Extract all” and open Techi.exe from the extracted folder; 2) a free Microsoft component (Visual C++) is missing or outdated: Techi offers to install it with one button; 3) Windows is blocking the microphone: Settings › Privacy &amp; security › Microphone, turn on access and “desktop apps”. And remember to say “Techi” before asking.", "Primeiro atualize para a versão 6.3.4 ou mais nova: ela corrige o caso mais comum, quando seu usuário ou sua pasta têm acentos ou «ñ». Depois abra o Techi › Ajustes › Voz e ativação › «Revisar e reparar meu ouvido» (ou escreva «por que você não me escuta?») e o Techi se revisa e se conserta sozinho. Outras causas: 1) você abriu o Techi de dentro do ZIP: clique com o botão direito no ZIP › «Extrair tudo» e abra o Techi.exe da pasta extraída; 2) falta, ou está desatualizado, um componente gratuito da Microsoft (Visual C++): o Techi oferece instalá-lo com um botão; 3) o Windows bloqueia o microfone: Configurações › Privacidade e segurança › Microfone, ative o acesso e «aplicativos da área de trabalho». E lembre de dizer «Techi» antes de pedir algo."],
   ["¿Puedo cambiar el color de Techi?", "Can I change Techi's color?", "Posso mudar a cor do Techi?"],
-  ["Sí. En Ajustes › Personalización", "Yes. In Settings › Personalization pick its color: blue, light blue, green, yellow, orange, purple or pink. Its eyes, mouth, capsule and the app details change, in dark or light theme. You can also say “Techi, turn green”. Red isn't offered because it's the alert color.", "Sim. Em Ajustes › Personalização escolha a cor: azul, celeste, verde, amarelo, laranja, roxo ou rosa. Mudam os olhos, a boca, a cápsula e os detalhes do app, no tema escuro ou claro. Também pode dizer «Techi, fica verde». O vermelho não é oferecido porque é a cor dos alertas."],
+  ["Sí. En Ajustes › Personalización", "Yes. In Settings › Personalization pick its color: blue, light blue, green, yellow, orange, purple, pink or red. Its eyes, mouth, capsule and the app details change, in dark or light theme. You can also say “Techi, turn red”. Alerts always show in amber, so they stand out with any color. In the Android version on Google Play, blue, yellow and green are free; light blue, orange, purple, pink and red come with TechiPro.", "Sim. Em Ajustes › Personalização escolha a cor: azul, celeste, verde, amarelo, laranja, roxo, rosa ou vermelho. Mudam os olhos, a boca, a cápsula e os detalhes do app, no tema escuro ou claro. Também pode dizer «Techi, fica vermelho». Os alertas aparecem sempre em âmbar, assim se destacam com qualquer cor. Na versão Android do Google Play, azul, amarelo e verde são grátis; azul-claro, laranja, roxo, rosa e vermelho vêm com o TechiPro."],
   ["¿Gasta mucha batería?", "Does it drain the battery? Why does it sometimes stop listening?", "Gasta muita bateria? Por que às vezes para de escutar?"],
   ["Techi gasta poco:", "Techi uses little: only one face is active at a time, it only listens closely when there's a voice nearby, its face barely redraws when still and its AI turns itself off after 3 minutes without use. If it stops hearing you, it's almost always the brand's battery saver (Xiaomi, Redmi, Huawei, Honor, Samsung, Oppo, Realme, Vivo, Nokia…): in Techi's Settings tap “Keep your phone from putting Techi to sleep” and it takes you to the right screen on your phone.", "O Techi gasta pouco: só um rosto fica ativo por vez, ele só escuta com atenção quando há voz por perto, o rostinho quase não se redesenha quando está parado e a IA desliga sozinha depois de 3 minutos sem uso. Se ele parar de escutar, quase sempre é a economia de bateria da marca (Xiaomi, Redmi, Huawei, Honor, Samsung, Oppo, Realme, Vivo, Nokia…): nos Ajustes do Techi toque em «Não deixe o celular fazer o Techi dormir» e ele leva você à tela certa do seu celular."],
   ["¿Funciona con el teléfono bloqueado?", "Does it work with the phone locked?", "Funciona com o celular bloqueado?"],
@@ -1001,8 +1186,8 @@ const TR = [
   ["Instagram · WhatsApp · Privacidad", '<a href="https://www.instagram.com/techsolutions.valpo" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/56922310609" target="_blank" rel="noopener">WhatsApp</a> · <a href="privacidad.html">Privacy</a>', '<a href="https://www.instagram.com/techsolutions.valpo" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/56922310609" target="_blank" rel="noopener">WhatsApp</a> · <a href="privacidad.html">Privacidade</a>']
 ];
 const MOODS_TR = {
-  en: [["Happy", "“show me your happy face”"], ["Angry", "“get angry”"], ["Sad", "“sad face”"], ["In love", "“in-love face”"], ["Surprised", "“what's that face?”"], ["Laughing", "“hahaha, so funny”"], ["Cat", "“be a cat”"], ["Wink", "“wink at me”"]],
-  pt: [["Feliz", "«mostra sua cara de feliz»"], ["Bravo", "«fica bravo»"], ["Triste", "«cara de triste»"], ["Apaixonado", "«cara de apaixonado»"], ["Surpreso", "«que cara é essa?»"], ["Risada", "«kkkk, que engraçado»"], ["Gato", "«vira gato»"], ["Piscadinha", "«pisca pra mim»"]]
+  en: [["Happy", "“show me your happy face”"], ["Sad", "“sad face”"], ["Angry", "“get angry”"], ["Surprised", "“surprised face”"], ["In love", "“in-love face”"], ["Laughing", "“laugh”"], ["Wink", "“wink at me”"], ["Tongue out", "“stick your tongue out”"], ["Cat", "“be a cat”"], ["Dog", "“be a dog”"], ["Boy", "“boy face”"], ["Girl", "“girl face”"], ["Cross-eyed", "“cross your eyes”"], ["Worried", "“worried face”"], ["Sleepy", "“pretend to sleep”"], ["With headphones", "while music is playing"], ["Dancing", "“dance”"], ["Juggling", "“juggle”"], ["Golf", "“play golf”"], ["Party time", "on your birthday"]],
+  pt: [["Feliz", "«mostra sua cara de feliz»"], ["Triste", "«cara de triste»"], ["Bravo", "«fica bravo»"], ["Surpreso", "«cara de surpresa»"], ["Apaixonado", "«cara de apaixonado»"], ["Risada", "«ri»"], ["Piscadinha", "«pisca pra mim»"], ["Língua de fora", "«mostra a língua»"], ["Gato", "«vira gato»"], ["Cachorro", "«vira cachorro»"], ["Menino", "«cara de menino»"], ["Menina", "«cara de menina»"], ["Vesgo", "«fica vesgo»"], ["Preocupado", "«cara de preocupado»"], ["Dormindo", "«finge que dorme»"], ["De fones", "quando toca música"], ["Dançando", "«dança»"], ["Malabares", "«faz malabarismo»"], ["Golfe", "«joga golfe»"], ["Em festa", "no seu aniversário"]]
 };
 const FEATS_TR = {
   en: [["Listens and talks", "Say “Techi” and ask for anything. It answers with a natural voice, laughs, and you can interrupt it.", "“Techi, what should I wear today?”"],
@@ -1012,7 +1197,7 @@ const FEATS_TR = {
     ["Calls and WhatsApp", "Texts and calls your contacts. If it doesn't have the number, it asks once and remembers it.", "“Text Mom that I'll be late”"],
     ["Emergencies and home", "What to do if you smell gas, in an earthquake, for a burn, a clogged toilet or a tough stain.", "“What do I do if I smell gas?”"],
     ["Humor and conversation", "Jokes, opinions, its own tastes and different answers every time. It never sounds like a robot.", "“I love cachapas, do you?”"],
-    ["Privacy by design", "Out of the box, your voice is understood on your device, offline, on PC and Android. The cloud engine is optional and only turns on if you accept it. No accounts, no ads, no tracking: your data stays on your device and you can delete it anytime.", "No sign-up and no cloud storage"],
+    ["Privacy by design", "Out of the box, your voice is understood on your device, offline, on PC and Android. The cloud engine is optional and only turns on if you accept it. No accounts: your data stays on your device and you can delete it anytime. The Google Play version will show ads, which TechiPro removes.", "No sign-up and no cloud storage"],
     ["Its own AI, on PC and Android", "Techi comes with its own free AI that runs on your device, offline: it understands badly said or misheard phrases and chats about anything. It downloads itself the first time. Credits: llama.cpp (MIT) and Qwen3 / Qwen2.5 (Apache 2.0).", "“Open whatsap” → opens WhatsApp"],
     ["Your PC's doctor", "Finds frozen programs and closes them, faulty drivers, blue screens and their cause, viruses and which game heats up your PC. It asks before fixing.", "“Diagnose my PC”"],
     ["Kids mode", "With a PIN you create: more playful, and it blocks shutting down, deleting, messages and adult content.", "Games, trivia and riddles"],
@@ -1025,7 +1210,7 @@ const FEATS_TR = {
     ["Ligações e WhatsApp", "Escreve e liga para seus contatos. Se não tiver o número, pede uma vez e lembra.", "«Manda uma mensagem pra mãe que vou chegar tarde»"],
     ["Emergências e casa", "O que fazer se sentir cheiro de gás, num tremor, numa queimadura, com o vaso entupido ou uma mancha difícil.", "«O que eu faço se sentir cheiro de gás?»"],
     ["Humor e conversa", "Piadas, opiniões, gostos próprios e respostas diferentes a cada vez. Nunca soa como robô.", "«Eu adoro cachapas, e você?»"],
-    ["Privacidade desde o início", "De fábrica, sua voz é entendida no seu aparelho, sem internet, no PC e no Android. O motor na nuvem é opcional e só liga se você aceitar. Sem contas, sem anúncios e sem rastreamento: seus dados ficam só no seu aparelho e você pode apagá-los quando quiser.", "Sem cadastro nem armazenamento na nuvem"],
+    ["Privacidade desde o início", "De fábrica, sua voz é entendida no seu aparelho, sem internet, no PC e no Android. O motor na nuvem é opcional e só liga se você aceitar. Sem contas: seus dados ficam só no seu aparelho e você pode apagá-los quando quiser. A versão do Google Play vai mostrar anúncios, que o TechiPro remove.", "Sem cadastro nem armazenamento na nuvem"],
     ["IA própria, no PC e no Android", "O Techi traz sua própria IA gratuita que funciona no seu aparelho, sem internet: entende frases mal ditas ou mal ouvidas e conversa sobre o que você quiser. Ela se baixa sozinha na primeira vez. Créditos: llama.cpp (MIT) e Qwen3 / Qwen2.5 (Apache 2.0).", "«Abre o zap» → abre o WhatsApp"],
     ["Médico do seu PC", "Detecta programas travados e os fecha, drivers com falhas, telas azuis e sua causa, vírus e qual jogo esquenta seu PC. Pergunta antes de consertar.", "«Diagnostica meu PC»"],
     ["Modo crianças", "Com um PIN que você cria: mais brincalhão, e bloqueia desligar, apagar, mensagens e conteúdo adulto.", "Jogos, quiz e adivinhas"],
@@ -1072,16 +1257,15 @@ const META_TR = {
   const norm = s => s.replace(/\s+/g, " ").trim();
   const exact = new Map(TR.map(r => [r[0], r])), pref = TR.filter(r => r[0].length >= 16);
   const find = t => exact.get(t) || pref.find(r => t.startsWith(r[0])) || null;
-  const SEL = ".navlinks a, .navr > .btn, .eyebrow, h1, h2, .lead:not(.lx), #novVer, #novLead2, .badge, .hero .cta a, #voces h3, #voces .feat p, #voces li, .ccap, .cpick button, .android .list li, .dlc li, .dlc .ver, .dl .note, .dlc .btn, #payBtns .btn, .coffee .note, #novedades h3, #ia-nube h3, #planes h3, .nov, summary, .faq p, footer span";
+  const SEL = ".navlinks a, .navr > .btn, .eyebrow, h1, h2, .lead:not(.lx), #novVer, #novLead2, .badge, .hero .cta a, #voces h3, #voces .feat p, #voces li, .ccap, .cpick button, .android .list li, .dlc li, .dlc .ver, .dl .note, .dlc .btn, #payBtns .btn, .coffee .note, #pronto h3, #novedades h3, #ia-nube h3, #planes h3, .nov, summary, .faq p, footer span";
   const orig = new Map();
   const metaD = document.querySelector('meta[name="description"]');
   const esMeta = [document.title, metaD ? metaD.content : ""];
   const btns = [...document.querySelectorAll(".lang button")];
   function renderDyn(l) {
     const ms = l === "es" ? MOODS.map(m => [m[1], m[2]]) : MOODS_TR[l];
-    document.getElementById("moods").innerHTML = MOODS.map((m, i) =>
-      `<div class="mood reveal on d${i % 4 + 1}"><svg viewBox="0 0 200 130"><g class="wig">${eyes(m[0])}${mouth(m[0])}</g></svg>
-       <div class="lbl">${ms[i][0]}</div><div class="say">${ms[i][1]}</div></div>`).join("");
+    document.getElementById("moods").innerHTML = MOODS.map((m, i) => tarjetaCara(m[0], i, ms[i][0], ms[i][1], true)).join("");
+    Caras.montar();
     document.getElementById("feats").innerHTML = FEATS.map((f, i) => {
       const t = l === "es" ? f.slice(1) : FEATS_TR[l][i];
       return `<div class="feat reveal on d${i % 3 + 1}">${f[0]}<h3>${t[0]}</h3><p>${t[1]}</p><div class="ex">${t[2]}</div></div>`;
