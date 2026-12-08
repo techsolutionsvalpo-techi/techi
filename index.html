@@ -310,7 +310,7 @@ footer b{color:var(--text)}
       <p class="lead reveal d2">Techi te escucha, te habla con voz natural, cuida tu computador, te recuerda las cosas, te pone música y te saca una risa. Y lo mejor: tu voz se entiende dentro de tu equipo, nunca se sube a internet.</p>
       <div class="cta reveal d3">
         <a class="btn btn-main" href="#dl-windows">⬇ Descargar para Windows</a>
-        <a class="btn btn-ghost" href="#dl-android">Descargar para Android</a>
+        <a class="btn btn-ghost" href="#dl-android">Android: muy pronto</a>
       </div>
       <div class="badges reveal d4">
         <span class="badge"><b>Gratis</b> para usar</span>
@@ -533,7 +533,7 @@ footer b{color:var(--text)}
         <h3>📱 Android</h3>
         <span class="ver" id="verAnd">Android 8 o superior</span>
         <ul><li>Instálalo desde Google Play y toca <b>Abrir</b>.</li><li>Abre Techi y toca <b>Permitir</b> en cada ventana. ¡Listo!</li><li>Se actualiza solo desde Google Play. Trae su propio oído y su motor de IA; la IA (0,5 a 1,1 GB) se descarga sola con Wi-Fi.</li></ul>
-        <a class="btn btn-main" id="dlAnd" href="https://play.google.com/store/apps/details?id=cl.techsolutions.techi" rel="noopener">Disponible en Google Play</a>
+        <span class="btn btn-main" id="dlAnd" aria-disabled="true" style="opacity:.65;cursor:default;pointer-events:none">Muy pronto en Google Play</span>
         <span class="note">Gratis, con anuncios. TechiPro los quita.</span>
       </div>
     </div>
@@ -570,7 +570,7 @@ footer b{color:var(--text)}
     <div class="head">
       <span class="eyebrow reveal">Actualizaciones</span>
       <h2 class="reveal d1">Lo nuevo en Techi.</h2>
-      <p class="lead lx reveal d2"><span id="novVer">Versión 6.3.9 para Windows y 1.11.0 para Android.</span> <span id="novLead2">Techi se actualiza solo: no tienes que volver a descargarlo.</span></p>
+      <p class="lead lx reveal d2"><span id="novVer">Versión 6.3.9 para Windows y 1.11.2 para Android.</span> <span id="novLead2">Techi se actualiza solo: no tienes que volver a descargarlo.</span></p>
     </div>
     <div class="cmds">
       <div class="cmd reveal"><h3>🌎 Español, English y Português</h3><p class="nov">Techi ahora te entiende y te responde en español, inglés o portugués: la pantalla, su voz, las órdenes («abre WhatsApp», «open WhatsApp», «abra o WhatsApp») y la conversación. Se elige en Ajustes › Idioma.</p></div>
@@ -668,11 +668,11 @@ const PAGOS = [
 
 const base = `https://github.com/${GITHUB_USUARIO}/${GITHUB_REPO}/releases/latest/download/`;
 document.getElementById("dlWin").href = base + "Techi_Windows.zip";
-document.getElementById("dlAnd").href = "https://play.google.com/store/apps/details?id=cl.techsolutions.techi";   // Android: solo por Google Play (se actualiza ahí)
+// Android: sin enlace hasta que Google Play publique la app (entonces dlAnd vuelve a apuntar a la ficha)
 
 // Versiones publicadas (se leen del mismo archivo que usa la app para actualizarse)
 let PUB = null;
-const ANDROID_PLAY = "1.11.0";
+const ANDROID_PLAY = "1.11.2";
 const VER_TXT = {
   es: { w: v => "Versión " + v + " · Windows 10 y 11", a: v => "Versión " + v + " · Android 8 o superior", n: (w, a) => "Versión " + w + " para Windows y " + a + " para Android." },
   en: { w: v => "Version " + v + " · Windows 10 and 11", a: v => "Version " + v + " · Android 8 or newer", n: (w, a) => "Version " + w + " for Windows and " + a + " for Android." },
@@ -1043,7 +1043,7 @@ const TR = [
   ["Sin anuncios.", "No ads.", "Sem anúncios."],
   ["Instálalo desde Google Play", "Install it from Google Play and tap <b>Open</b>.", "Instale pelo Google Play e toque em <b>Abrir</b>."],
   ["Se actualiza solo desde Google Play", "It updates itself from Google Play. It brings its own ear and AI engine; the AI (0.5 to 1.1 GB) downloads itself over Wi-Fi.", "Atualiza sozinho pelo Google Play. Traz seu próprio ouvido e motor de IA; a IA (0,5 a 1,1 GB) se baixa sozinha pelo Wi-Fi."],
-  ["Disponible en Google Play", "Get it on Google Play", "Disponível no Google Play"],
+  ["Muy pronto en Google Play", "Coming soon to Google Play", "Em breve no Google Play"], ["Android: muy pronto", "Android: coming soon", "Android: em breve"],
   ["Gratis, con anuncios. TechiPro los quita.", "Free, with ads. TechiPro removes them.", "Grátis, com anúncios. O TechiPro os remove."],
   ["En la versión de Google Play verás", "The Google Play version shows ads; in Boy mode and Girl mode they are kid-friendly and not personalized. TechiPro removes them.", "A versão do Google Play mostra anúncios; no Modo menino e no Modo menina são adequados para crianças e sem personalização. O TechiPro os remove."],
   ["3 colores gratis (azul, amarillo y verde)", "3 free colors (blue, yellow and green), Boy mode and Girl mode with their own faces, and smart diagnostics for your phone.", "3 cores grátis (azul, amarelo e verde), Modo menino e Modo menina com seus próprios rostos e diagnóstico inteligente do celular."],
@@ -1105,7 +1105,7 @@ const TR = [
   ["☕ Invitar un café a Techi (Ko-fi)", "☕ Buy Techi a coffee (Ko-fi)", "☕ Pagar um café ao Techi (Ko-fi)"],
   ["☕ Muy pronto podrás invitarle un café", "☕ Coming soon: buy it a coffee", "☕ Em breve: pague um café"],
   ["Actualizaciones", "Updates", "Atualizações"], ["Lo nuevo en Techi.", "What's new in Techi.", "O que há de novo no Techi."],
-  ["Versión 6.3.9 para Windows y 1.11.0 para Android.", "Version 6.3.9 for Windows and 1.11.0 for Android.", "Versão 6.3.9 para Windows e 1.11.0 para Android."],
+  ["Versión 6.3.9 para Windows y 1.11.2 para Android.", "Version 6.3.9 for Windows and 1.11.2 for Android.", "Versão 6.3.9 para Windows e 1.11.2 para Android."],
   ["Techi se actualiza solo: no tienes", "Techi updates itself: you don't need to download it again.", "O Techi se atualiza sozinho: você não precisa baixá-lo de novo."],
   ["🌎 Español, English y Português", "🌎 Español, English and Português", "🌎 Español, English e Português"],
   ["Techi ahora te entiende y te responde", "Techi now understands and answers you in Spanish, English or Portuguese: the screens, its voice, the commands (“abre WhatsApp”, “open WhatsApp”, “abra o WhatsApp”) and the conversation. Choose it in Settings › Language.", "Agora o Techi entende e responde em espanhol, inglês ou português: as telas, a voz, os comandos («abre WhatsApp», «open WhatsApp», «abra o WhatsApp») e a conversa. Escolha em Ajustes › Idioma."],
