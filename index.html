@@ -310,7 +310,7 @@ footer b{color:var(--text)}
       <p class="lead reveal d2">Techi te escucha, te habla con voz natural, cuida tu computador, te recuerda las cosas, te pone música y te saca una risa. Y lo mejor: tu voz se entiende dentro de tu equipo, nunca se sube a internet.</p>
       <div class="cta reveal d3">
         <a class="btn btn-main" href="#dl-windows">⬇ Descargar para Windows</a>
-        <a class="btn btn-ghost" href="#dl-android">Android: muy pronto</a>
+        <a class="btn btn-ghost" href="#dl-android">Descargar para Android</a>
       </div>
       <div class="badges reveal d4">
         <span class="badge"><b>Gratis</b> para usar</span>
@@ -499,9 +499,9 @@ footer b{color:var(--text)}
 <section id="pronto" style="padding-top:20px">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow reveal">Muy pronto en Android</span>
+      <span class="eyebrow reveal">Ya en Android</span>
       <h2 class="reveal d1">Techi acompaña, aconseja y enseña, incluso sin internet.</h2>
-      <p class="lead reveal d2">La nueva versión para Android está en pruebas antes de llegar a Google Play. Esto es lo que trae.</p>
+      <p class="lead reveal d2">La app de Android ya está en Google Play. Esto es lo que trae.</p>
     </div>
     <div class="cmds dos">
       <div class="cmd reveal"><h3>Compañía que sigue el hilo</h3><p class="nov">Le cuentas que tuviste un mal día y te pregunta qué pasó, recuerda el tema (trabajo, estudios, familia…) y te propone respirar juntos, poner música o contarte un chiste. Si hablas de hacerte daño, te indica a quién acudir.</p></div>
@@ -533,7 +533,7 @@ footer b{color:var(--text)}
         <h3>📱 Android</h3>
         <span class="ver" id="verAnd">Android 8 o superior</span>
         <ul><li>Instálalo desde Google Play y toca <b>Abrir</b>.</li><li>Abre Techi y toca <b>Permitir</b> en cada ventana. ¡Listo!</li><li>Se actualiza solo desde Google Play. Trae su propio oído y su motor de IA; la IA (0,5 a 1,1 GB) se descarga sola con Wi-Fi.</li></ul>
-        <span class="btn btn-main" id="dlAnd" aria-disabled="true" style="opacity:.65;cursor:default;pointer-events:none">Muy pronto en Google Play</span>
+        <a class="btn btn-main" id="dlAnd" href="https://play.google.com/store/apps/details?id=cl.techsolutions.techi" rel="noopener">Disponible en Google Play</a>
         <span class="note">Gratis, con anuncios. TechiPro los quita.</span>
       </div>
     </div>
@@ -668,7 +668,7 @@ const PAGOS = [
 
 const base = `https://github.com/${GITHUB_USUARIO}/${GITHUB_REPO}/releases/latest/download/`;
 document.getElementById("dlWin").href = base + "Techi_Windows.zip";
-// Android: sin enlace hasta que Google Play publique la app (entonces dlAnd vuelve a apuntar a la ficha)
+document.getElementById("dlAnd").href = "https://play.google.com/store/apps/details?id=cl.techsolutions.techi";   // Android: solo por Google Play (se actualiza ahí)
 
 // Versiones publicadas (se leen del mismo archivo que usa la app para actualizarse)
 let PUB = null;
@@ -1026,9 +1026,9 @@ const TR = [
   ["⬇ Descargar para Windows", "⬇ Download for Windows", "⬇ Baixar para Windows"], ["Descargar para Windows", "Download for Windows", "Baixar para Windows"],
   ["Descargar para Android", "Download for Android", "Baixar para Android"],
   ["Gratis para usar", "<b>Free</b> to use", "<b>Grátis</b> para usar"], ["En Google Play: con anuncios", "On Google Play: <b>with ads</b>", "No Google Play: <b>com anúncios</b>"],
-  ["Muy pronto en Android", "Coming soon to Android", "Em breve no Android"],
+  ["Ya en Android", "Now on Android", "Já no Android"],
   ["Techi acompaña, aconseja y enseña, incluso sin internet.", "Techi keeps you company, advises and teaches, even offline.", "O Techi acompanha, aconselha e ensina, até sem internet."],
-  ["La nueva versión para Android está en pruebas", "The new Android version is being tested before reaching Google Play. This is what it brings.", "A nova versão para Android está em testes antes de chegar ao Google Play. É isto que ela traz."],
+  ["La app de Android ya está en Google Play", "The Android app is now on Google Play. This is what it brings.", "O app para Android já está no Google Play. É isto que ele traz."],
   ["Compañía que sigue el hilo", "Company that follows along", "Companhia que acompanha a conversa"],
   ["Le cuentas que tuviste un mal día", "Tell it you had a bad day: it asks what happened, remembers the topic (work, studies, family…) and offers to breathe together, play music or tell a joke. If you mention hurting yourself, it points you to people who can help.", "Conte que teve um dia ruim: ele pergunta o que houve, lembra o assunto (trabalho, estudos, família…) e propõe respirar juntos, tocar música ou contar uma piada. Se você falar em se machucar, ele indica a quem recorrer."],
   ["Un técnico en el bolsillo", "A technician in your pocket", "Um técnico no bolso"],
@@ -1043,7 +1043,7 @@ const TR = [
   ["Sin anuncios.", "No ads.", "Sem anúncios."],
   ["Instálalo desde Google Play", "Install it from Google Play and tap <b>Open</b>.", "Instale pelo Google Play e toque em <b>Abrir</b>."],
   ["Se actualiza solo desde Google Play", "It updates itself from Google Play. It brings its own ear and AI engine; the AI (0.5 to 1.1 GB) downloads itself over Wi-Fi.", "Atualiza sozinho pelo Google Play. Traz seu próprio ouvido e motor de IA; a IA (0,5 a 1,1 GB) se baixa sozinha pelo Wi-Fi."],
-  ["Muy pronto en Google Play", "Coming soon to Google Play", "Em breve no Google Play"], ["Android: muy pronto", "Android: coming soon", "Android: em breve"],
+  ["Disponible en Google Play", "Available on Google Play", "Disponível no Google Play"],
   ["Gratis, con anuncios. TechiPro los quita.", "Free, with ads. TechiPro removes them.", "Grátis, com anúncios. O TechiPro os remove."],
   ["En la versión de Google Play verás", "The Google Play version shows ads; in Boy mode and Girl mode they are kid-friendly and not personalized. TechiPro removes them.", "A versão do Google Play mostra anúncios; no Modo menino e no Modo menina são adequados para crianças e sem personalização. O TechiPro os remove."],
   ["3 colores gratis (azul, amarillo y verde)", "3 free colors (blue, yellow and green), Boy mode and Girl mode with their own faces, and smart diagnostics for your phone.", "3 cores grátis (azul, amarelo e verde), Modo menino e Modo menina com seus próprios rostos e diagnóstico inteligente do celular."],
