@@ -53,7 +53,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .navr{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .navlinks a{white-space:nowrap}
 @media (max-width:1400px){.navlinks{gap:16px;font-size:13px}}
-@media (max-width:1280px){.navlinks{display:none}}
+@media (max-width:1360px){.navlinks{display:none}}
 .lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:#0b1222}
 .lang button{appearance:none;border:0;background:none;cursor:pointer;font:600 12px/1 Sora,system-ui,sans-serif;padding:7px 9px;border-radius:999px;color:var(--soft);min-width:32px}
 .lang button[aria-pressed="true"]{background:#1e90ff;color:#fff}
@@ -275,6 +275,45 @@ details p{color:var(--soft);margin-top:10px;font-size:15px}
 footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer b{color:var(--text)}
+
+/* ---------- v1.14.1 · Así se ve hoy, juegos y colección de caras ---------- */
+.vit-gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6px 30px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(120,170,255,.35) transparent}
+.vit-shot{flex:0 0 min(250px,66vw);scroll-snap-align:center;text-align:center}
+.vit-shot .ph{border-radius:32px;border:2px solid color-mix(in srgb,var(--blue) 55%,transparent);background:#000;overflow:hidden;box-shadow:0 24px 60px rgba(30,144,255,.16)}
+.vit-shot img{width:100%;aspect-ratio:540/1170}
+.vit-shot h3{font-size:17px;margin-top:16px}
+.vit-shot p{font-size:13.5px;color:var(--soft);margin-top:4px}
+.vit-nota{text-align:center;font-size:12.5px;color:var(--mute);margin-top:4px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.game{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0b1222;transition:transform .3s,box-shadow .3s}
+.game:hover{transform:translateY(-5px);box-shadow:0 20px 50px color-mix(in srgb,var(--blue) 20%,transparent)}
+.game img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.game .nofoto{aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(160deg,#ff8fc4,#8b3d6e)}
+.game .nofoto span{width:88%;aspect-ratio:1;border-radius:26%;background:#0f1630;border:5px solid #fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.game .nofoto img{width:92%;height:auto;aspect-ratio:1}
+.game .gt{padding:12px 14px 16px}
+.game h3{font-size:16px}
+.game p{font-size:13.5px;color:var(--soft);margin-top:3px;line-height:1.45}
+.game .tag{position:absolute;top:10px;left:10px;font:700 11px/1 Sora,sans-serif;padding:6px 10px;border-radius:999px;background:#fff;color:#14316a;letter-spacing:.03em;text-transform:uppercase}
+.game .tag.pro{background:#fff3d6;color:#8a4b00}
+.game .tag.nuevo{background:#d9ffe9;color:#0b6b3a}
+.caras26{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.cara26{background:#000;border:1px solid var(--line);border-radius:20px;padding:6px 6px 12px;text-align:center;transition:transform .3s,border-color .3s}
+.cara26:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--blue) 55%,transparent)}
+.cara26 img{width:100%;aspect-ratio:1}
+.cara26 b{display:block;font:600 13px/1.25 Sora,sans-serif;padding:0 4px}
+.cara26 small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.cara26 small.pro{color:var(--amber)}
+.vit-sub{margin-top:84px}
+
+/* escena «doble toque: Techi descansa» del teléfono */
+.isl{transition:width .5s cubic-bezier(.2,.85,.25,1),height .5s cubic-bezier(.2,.85,.25,1),border-radius .5s,opacity .35s,transform .35s}
+.phone.rest .isl{opacity:0;transform:translateX(-50%) scale(.25)}
+.phone .tap{position:absolute;top:13.8cqw;left:50%;width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;border-radius:50%;border:.7cqw solid rgba(255,255,255,.85);opacity:0;z-index:4;pointer-events:none}
+.phone.dbl .tap{animation:tapp .5s ease-out 2}
+@keyframes tapp{0%{transform:scale(.3);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+.phone .zz{position:absolute;top:22cqw;left:50%;transform:translateX(-50%);padding:1.6cqw 3.6cqw;border-radius:5cqw;background:rgba(0,0,0,.72);color:#fff;font:600 3.3cqw/1.2 Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:4}
+.phone.dbl .zz,.phone.rest .zz{opacity:1}
 </style>
 <!-- Cloudflare Web Analytics (gratis, sin cookies: solo cuenta visitas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8080315cd7254a7d892c2c21a12695b1"}'></script>
@@ -290,7 +329,7 @@ footer b{color:var(--text)}
       Techi <small>· TechSolutions.valpo</small>
     </a>
     <div class="navlinks">
-      <a href="#caras">Caras</a><a href="#funciones">Qué hace</a><a href="#comandos">Qué pedirle</a><a href="#voces">Voces</a><a href="#colores">Colores</a><a href="#android">Android</a><a href="#novedades">Novedades</a><a href="#planes">Planes</a><a href="#descargar">Descargar</a><a href="#apoyar">Apoyar</a>
+      <a href="#app-hoy">Así se ve</a><a href="#juegos">Juegos</a><a href="#caras">Caras</a><a href="#funciones">Qué hace</a><a href="#comandos">Qué pedirle</a><a href="#voces">Voces</a><a href="#colores">Colores</a><a href="#android">Android</a><a href="#novedades">Novedades</a><a href="#planes">Planes</a><a href="#descargar">Descargar</a><a href="#apoyar">Apoyar</a>
     </div>
     <div class="navr">
       <div class="lang" role="group" aria-label="Idioma · Language · Idioma">
@@ -316,7 +355,7 @@ footer b{color:var(--text)}
         <span class="badge"><b>Gratis</b> para usar</span>
         <span class="badge">En Google Play: <b>con anuncios</b></span>
         <span class="badge">Voz <b>privada</b> de fábrica</span>
-        <span class="badge"><b>20</b> caras distintas</span>
+        <span class="badge"><b>26</b> caras para coleccionar</span>
         <span class="badge">🌎 <b>Español · English · Português</b></span>
       </div>
     </div>
@@ -336,6 +375,19 @@ footer b{color:var(--text)}
   </div>
 </header>
 
+<!-- ============ ASÍ SE VE HOY (Android 1.14.1) ============ -->
+<section id="app-hoy" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow reveal">Nuevo diseño</span>
+      <h2 class="reveal d1">Un Techi renovado, pensado para tu bolsillo.</h2>
+      <p class="lead reveal d2">Pantallas más limpias, colores que se adaptan a ti y todo a un toque. Así se ve hoy Techi en Android.</p>
+    </div>
+    <div class="vit-gal reveal" id="vitGal" tabindex="0" aria-label="Capturas de la app de Android"></div>
+    <p class="vit-nota" id="vitNota">Capturas reales de la app de Android.</p>
+  </div>
+</section>
+
 <!-- ============ CARAS ============ -->
 <section id="caras">
   <div class="wrap">
@@ -345,6 +397,23 @@ footer b{color:var(--text)}
       <p class="lead reveal d2">Estas son sus caras, con los mismos trazos y movimientos de la app. Pídele cualquiera de sus 15 expresiones —«muéstrame tu cara de feliz», «haz de gato»— o una de sus animaciones: audífonos cuando suena música, baile, malabares, golf y gorro de fiesta en tu cumpleaños.</p>
     </div>
     <div class="moods" id="moods"></div>
+  </div>
+</section>
+
+<!-- ============ JUEGOS Y COLECCIÓN DE CARAS (Android 1.14.1) ============ -->
+<section id="juegos">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow reveal">Juegos y colección</span>
+      <h2 class="reveal d1">12 juegos, retos diarios y 26 caras para coleccionar.</h2>
+      <p class="lead reveal d2">Juega para pasar el rato, cuida tu racha de días y gana caras de animales y disfraces para Techi. Gratis tienes seis juegos completos y puedes probar tres niveles de varios de los de TechiPro.</p>
+    </div>
+    <div class="games" id="vitGames"></div>
+    <div class="head vit-sub">
+      <h2 class="reveal">Colección de 26 caras.</h2>
+      <p class="lead reveal d1">Se ganan con tu racha de días, pasando niveles de Parejas o rompiendo récords en los juegos. Tócala y Techi se la pone al tiro.</p>
+    </div>
+    <div class="caras26" id="vitCaras"></div>
   </div>
 </section>
 
@@ -423,6 +492,14 @@ footer b{color:var(--text)}
       <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="morado" style="--c:#a855f7"><i></i>Morado</button>
       <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="rosado" style="--c:#f472b6"><i></i>Rosado</button>
       <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="rojo" style="--c:#ff2d55"><i></i>Rojo</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="marron" style="--c:#bc8052"><i></i>Marrón</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="lila" style="--c:#c4aaff"><i></i>Lila</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="plateado" style="--c:#cbd5e1"><i></i>Plateado</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="esmeralda" style="--c:#10c88c"><i></i>Esmeralda</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="fucsia" style="--c:#ec3cd6"><i></i>Fucsia</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="lima" style="--c:#a3e635"><i></i>Lima</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="indigo" style="--c:#6e6eff"><i></i>Índigo</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-c="turquesa" style="--c:#14e0d0"><i></i>Turquesa</button>
     </div>
     <div class="cview reveal d1" id="cview">
       <div class="cpc">
@@ -432,8 +509,8 @@ footer b{color:var(--text)}
       </div>
       <div>
         <div class="cand">
-          <img id="cAnd1" src="img/colores/android_capsula_azul.webp" width="716" height="1599" alt="Cápsula de Techi en Android, color azul" loading="lazy">
-          <img id="cAnd2" src="img/colores/android_azul.webp" width="716" height="1599" alt="Techi en Android, color azul" loading="lazy">
+          <img id="cAnd1" src="img/colores/android_inicio_azul.webp" width="540" height="1170" alt="Inicio de Techi en Android, color azul" loading="lazy">
+          <img id="cAnd2" src="img/colores/android_caras_azul.webp" width="540" height="1170" alt="Colección de caras de Techi en Android, color azul" loading="lazy">
         </div>
         <p class="ccap" style="margin-top:14px">En tu teléfono</p>
       </div>
@@ -468,6 +545,8 @@ footer b{color:var(--text)}
             <div class="say" id="phSay">Te escucho…</div>
           </div>
         </div>
+        <span class="tap" aria-hidden="true"></span>
+        <div class="zz" id="phZz" aria-hidden="true">Doble toque: Techi descansa</div>
         <div class="srch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>Buscar</div>
         <div class="dock" aria-hidden="true">
           <span class="ap"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#3b82f6"/><path d="M5.5 20h29M20 5c5 4.5 5 25.5 0 30M20 5c-5 4.5-5 25.5 0 30" stroke="#fff" stroke-width="2.2" fill="none"/></svg></span>
@@ -490,6 +569,7 @@ footer b{color:var(--text)}
         <li>Tu agua del día y «¿Hiciste ejercicio hoy?» con tu racha de días seguidos.</li>
         <li>Su oído funciona sin internet, dentro del teléfono.</li>
         <li>Modo niños con PIN para que los peques jueguen tranquilos.</li>
+        <li>Dos toques a la cápsula y Techi se va a descansar hasta que tú lo despiertes, ideal para grabar o hablar por teléfono.</li>
       </ul>
     </div>
   </div>
@@ -573,8 +653,17 @@ footer b{color:var(--text)}
       <p class="lead lx reveal d2"><span id="novVer">Versión 6.4 para Windows y 1.14.0 para Android.</span> <span id="novLead2">Techi se actualiza solo: no tienes que volver a descargarlo.</span></p>
     </div>
     <div class="cmds">
+      <div class="cmd reveal"><h3>🎨 Rediseño completo de la app</h3><p class="nov">Pantallas nuevas y más limpias: Inicio con su cápsula, el menú «Todo Techi» (Juegos, Modos, Salud, Agenda, Mostrar a Techi…) y colores que cambian toda la interfaz.</p></div>
+      <div class="cmd reveal d1"><h3>📸 Mostrar a Techi</h3><p class="nov">Toma una foto o elige una de la galería y Techi te dice qué es y cómo se arregla. Gratis pruebas con una foto; con TechiPro, sin límite y también con capturas de pantalla.</p></div>
+      <div class="cmd reveal d2"><h3>🎮 12 juegos para pasar el rato</h3><p class="nov">Se suman Tres en línea y el Ahorcado de Techi, más Lluvia de estrellas, Corre Techi, Circuito, Torre de bloques, Cálculo relámpago y el Laberinto. Varios de TechiPro se prueban con tres niveles gratis.</p></div>
+      <div class="cmd reveal"><h3>🦁 26 caras para coleccionar</h3><p class="nov">Mono, tigre, elefante, león, iguana, panda, zorro, astronauta, pirata, ninja… Se ganan con tu racha de días, pasando niveles de Parejas y rompiendo récords.</p></div>
+      <div class="cmd reveal d1"><h3>🗣 Voz natural de Techi</h3><p class="nov">Techi habla con una voz más natural, desde la nube con TechiPro. Si no hay internet, usa una voz que se descarga en tu teléfono.</p></div>
+      <div class="cmd reveal d2"><h3>😴 Descanso hasta que tú lo despiertes</h3><p class="nov">El botón de la notificación dice «Descansar» y Techi se queda quieto, sin horario, hasta que lo despiertes tú.</p></div>
       <div class="cmd reveal"><h3>🎮 Juegos con niveles y «Atrapa caritas»</h3><p class="nov">Fácil, normal o difícil. En «Atrapa caritas», cada 1000 puntos llegan más caras enojadas, más madrigueras y movimientos inesperados, hasta los 10.000. Juegos y retos viven juntos en la pestaña Juegos.</p></div>
       <div class="cmd reveal d1"><h3>🗣 Habla con la jerga de tu país</h3><p class="nov">Elige cómo habla Techi: chilena, venezolana, peruana, argentina, colombiana o neutra, o deja que lo decida según el país donde estás. Con un toque de jerga, sin exagerar, y te entiende cuando le hablas como hablas.</p></div>
+      <div class="cmd reveal d1"><h3>🧹 Recordatorios y listas que puedes corregir</h3><p class="nov">Si te equivocas, lo arreglas sin tocar nada: «¿qué recordatorios tengo?», «borra el recordatorio de la leche», «quita el pan de mi lista», «anota comprar pilas y jabón». En pantalla, cada recordatorio y cada cosa de la lista tiene su ✕.</p></div>
+      <div class="cmd reveal d2"><h3>🏍 Modo moto con música de verdad</h3><p class="nov">Con el casco puesto, la música ya no suena como en una llamada: mientras suena, Techi te oye por el teléfono, y al pausar vuelve a escucharte por el casco. Además entiende mejor la voz que llega bajita por el micrófono del casco.</p></div>
+      <div class="cmd reveal"><h3>🔊 Volumen exacto y «repite»</h3><p class="nov">Dile «volumen al 50», «súbele un poco el volumen» o «volumen al máximo». Y si no alcanzaste a oírlo, «Techi, repite» y vuelve a decirlo.</p></div>
       <div class="cmd reveal d2"><h3>🎭 Colección de caras de Techi</h3><p class="nov">Una pantalla solo para las caras: ves todas, las que ya tienes y cómo ganar las que faltan, y te pones la que quieras con un toque.</p></div>
       <div class="cmd reveal d1"><h3>💬 Mensajes más naturales</h3><p class="nov">Pídelos como hablas: «mándale a mamá un mensaje que diga que ya llegué», «pregúntale a Ana si ya salió», «dale las gracias a Pedro». Y «pon música para manejar» busca una lista de verdad.</p></div>
       <div class="cmd reveal d2"><h3>⏰ TechiPro con prueba sin sorpresas</h3><p class="nov">Antes de empezar, Techi te muestra el día y la hora exactos en que termina la prueba gratis de 3 días y se cobra. Y te avisa un día antes y el mismo día. Cancelas cuando quieras en Google Play.</p></div>
@@ -648,7 +737,7 @@ footer b{color:var(--text)}
       <details class="reveal"><summary>¿Cuánto consume mi PC?</summary><p>Techi usa unos 55 MB y casi nada de procesador cuando está tranquilo. Su voz (unos 240 MB) y su oído (300 a 500 MB) se cargan cuando conversas y se liberan solos tras unos minutos sin hablar o cuando juegas. Puedes preguntarle «¿cuánto consumes?».</p></details>
       <details class="reveal"><summary>¿Cómo se actualiza?</summary><p>Solo. En PC descarga la versión nueva en segundo plano y se instala la próxima vez que lo abres. En Android la descarga y te pide tocar «Instalar» (Android siempre lo pide). Cada actualización va firmada: si alguien la altera, Techi no la instala.</p></details>
       <details class="reveal"><summary>Techi no me escucha en el PC</summary><p>Primero actualiza a la versión 6.3.4 o más nueva: arregla el caso más común, cuando tu usuario o tu carpeta tienen tildes o «ñ» (por ejemplo «José» o «Begoña»). Luego abre Techi › Ajustes › Voz y activación › «Revisar y reparar mi oído» (o escríbele «¿por qué no me escuchas?») y Techi se revisa y se arregla solo. Otras causas: 1) abriste Techi desde dentro del ZIP: haz clic derecho en el ZIP › «Extraer todo» y abre Techi.exe desde la carpeta extraída; 2) falta, o es antiguo, un componente gratuito de Microsoft (Visual C++): Techi te ofrece instalarlo con un botón; 3) Windows bloquea el micrófono: Configuración › Privacidad y seguridad › Micrófono, activa el acceso y «aplicaciones de escritorio». Y recuerda decir «Techi» antes de pedirle algo.</p></details>
-      <details class="reveal"><summary>¿Puedo cambiar el color de Techi?</summary><p>Sí. En Ajustes › Personalización elige su color: azul, celeste, verde, amarillo, naranja, morado, rosado o rojo. Cambian sus ojos, su boca, la cápsula y los detalles de la app, con el tema oscuro o el claro. También puedes decirle «Techi, ponte rojo». Las alertas siempre salen en ámbar, así se notan con cualquier color. En la versión de Google Play para Android, azul, amarillo y verde son gratis; celeste, naranja, morado, rosado y rojo vienen con TechiPro.</p></details>
+      <details class="reveal"><summary>¿Puedo cambiar el color de Techi?</summary><p>Sí. En Ajustes › Personalización elige su color entre 16: azul, celeste, verde, amarillo, naranja, morado, rosado, rojo, marrón, lila, plateado, esmeralda, fucsia, lima, índigo o turquesa. Cambian sus ojos, su boca, la cápsula y los detalles de la app, con el tema oscuro o el claro. También puedes decirle «Techi, ponte rojo». Las alertas siempre salen en ámbar, así se notan con cualquier color. En la versión de Google Play para Android, azul, amarillo y verde son gratis; celeste, naranja, morado, rosado y rojo vienen con TechiPro.</p></details>
       <details class="reveal"><summary>¿Gasta mucha batería? ¿Por qué a veces deja de escuchar?</summary><p>Techi gasta poco: hay una sola cara activa a la vez, solo escucha con atención cuando hay voz cerca, su carita casi no se redibuja cuando está quieta y su IA se apaga sola a los 3 minutos sin uso. Si deja de escucharte, casi siempre es el ahorro de batería de la marca (Xiaomi, Redmi, Huawei, Honor, Samsung, Oppo, Realme, Vivo, Nokia…): en Ajustes de Techi toca «Que tu teléfono no duerma a Techi» y te lleva a la pantalla correcta de tu teléfono.</p></details>
       <details class="reveal"><summary>¿Funciona con el teléfono bloqueado?</summary><p>Sí, si lo activas: Techi › Ajustes › «Escucharme con la pantalla bloqueada». Te responde sobre la pantalla de bloqueo, y si le pides abrir una app te pide desbloquear. Viene apagado porque usa un poco más de batería.</p></details>
       <details class="reveal"><summary>¿Abre YouTube Music u otra app de música?</summary><p>Sí. «Pon música» abre Spotify si lo tienes (si no, la app de música que tengas: YouTube Music, Deezer o la del teléfono) y le da play. Para otra app, nómbrala: «pon reggaetón en YouTube Music». Si siempre usas otra, dile «mi app de música es YouTube Music». Y mientras juegas: «abre una ventana de WhatsApp», «abre Spotify en ventana flotante» o «abre Discord en pantalla dividida».</p></details>
@@ -680,7 +769,7 @@ document.getElementById("dlAnd").href = "https://play.google.com/store/apps/deta
 
 // Versiones publicadas (se leen del mismo archivo que usa la app para actualizarse)
 let PUB = null;
-const ANDROID_PLAY = "1.14.0";
+const ANDROID_PLAY = "1.14.1";
 const VER_TXT = {
   es: { w: v => "Versión " + v + " · Windows 10 y 11", a: v => "Versión " + v + " · Android 8 o superior", n: (w, a) => "Versión " + w + " para Windows y " + a + " para Android." },
   en: { w: v => "Version " + v + " · Windows 10 and 11", a: v => "Version " + v + " · Android 8 or newer", n: (w, a) => "Version " + w + " for Windows and " + a + " for Android." },
@@ -722,7 +811,7 @@ if (activos.length === 0) {
 
 // ---------- Caras de Techi: los mismos trazos y movimientos que dibuja la app ----------
 // Colores de Techi (ojos, boca): los mismos de Ajustes › Personalización
-const CARAS_PAL = { azul: ["#1e90ff", "#22d3ee"], celeste: ["#38bdf8", "#7de7ff"], verde: ["#22c55e", "#86efac"], amarillo: ["#facc15", "#fde68a"], naranja: ["#f97316", "#fdba74"], morado: ["#a855f7", "#d8b4fe"], rosado: ["#f472b6", "#fbcfe8"], rojo: ["#ff2d55", "#ff8a80"] };
+const CARAS_PAL = { azul: ["#1e90ff", "#22d3ee"], celeste: ["#38bdf8", "#7de7ff"], verde: ["#22c55e", "#86efac"], amarillo: ["#facc15", "#fde68a"], naranja: ["#f97316", "#fdba74"], morado: ["#a855f7", "#d8b4fe"], rosado: ["#f472b6", "#fbcfe8"], rojo: ["#ff2d55", "#ff8a80"], marron: ["#bc8052", "#e4be98"], lila: ["#c4aaff", "#e9deff"], plateado: ["#cbd5e1", "#f1f5f9"], esmeralda: ["#10c88c", "#a7f3d0"], fucsia: ["#ec3cd6", "#f7a8f0"], lima: ["#a3e635", "#d9f99d"], indigo: ["#6e6eff", "#a5a5ff"], turquesa: ["#14e0d0", "#96f5ee"] };
 const MOODS = [
   ["happy", "Feliz", "«muéstrame tu cara de feliz»"], ["sad", "Triste", "«cara de triste»"], ["angry", "Enojado", "«ponte enojado»"],
   ["surprised", "Sorprendido", "«cara de sorpresa»"], ["love", "Enamorado", "«cara de enamorado»"], ["laugh", "Risa", "«ríete»"],
@@ -967,7 +1056,11 @@ function charla() {
     [1900, () => { phSay.textContent = dices; }],                                                   // lo que dices
     [3200, () => { phone.classList.remove("listen"); phSay.textContent = responde; }],             // Techi responde
     [5600, () => phone.classList.remove("open")],                                                  // vuelve a la pildorita
-    [8200, charla]
+    [6600, () => { document.getElementById("phZz").textContent = ({ en: "Double tap: Techi rests", pt: "Toque duplo: o Techi descansa" })[window.LANG] || "Doble toque: Techi descansa"; phone.classList.add("dbl"); }],   // dos toques a la cápsula
+    [7700, () => phone.classList.add("rest")],                                                     // Techi se va a descansar
+    [9600, () => phone.classList.remove("rest")],                                                  // lo despiertas
+    [10300, () => phone.classList.remove("dbl")],
+    [11200, charla]
   ];
   steps.forEach(([t, f]) => setTimeout(f, t));
 }
@@ -986,14 +1079,14 @@ setInterval(() => { li = (li + 1) % lines.length; document.getElementById("bubbl
   const pick = document.getElementById("cpick"), view = document.getElementById("cview");
   if (!pick || !view) return;
   const btns = [...pick.querySelectorAll("button")];
-  const imgs = c => ({ cCap: "img/colores/capsula_" + c + ".webp", cPc: "img/colores/pc_" + c + ".webp", cAnd1: "img/colores/android_capsula_" + c + ".webp", cAnd2: "img/colores/android_" + c + ".webp" });
-  const alts = { cCap: "Cápsula de Techi en el escritorio", cPc: "Techi en el computador", cAnd1: "Cápsula de Techi en Android", cAnd2: "Techi en Android" };
+  const imgs = c => ({ cCap: "img/colores/capsula_" + c + ".webp", cPc: "img/colores/pc_" + c + ".webp", cAnd1: "img/colores/android_inicio_" + c + ".webp", cAnd2: "img/colores/android_caras_" + c + ".webp" });
+  const alts = { cCap: "Cápsula de Techi en el escritorio", cPc: "Techi en el computador", cAnd1: "Inicio de Techi en Android", cAnd2: "Colección de caras de Techi en Android" };
   // Cada color se baja recién cuando apuntas a su botón (antes se bajaban las 28 imágenes de una vez)
   const listos = new Set();
   const preload = b => { const c = b.dataset.c; if (listos.has(c)) return; listos.add(c); Object.values(imgs(c)).forEach(u => { const i = new Image(); i.src = u; }); };
   const tinte = c => {
     const hex = btns.find(b => b.dataset.c === c).style.getPropertyValue("--c"), root = document.documentElement.style;
-    root.setProperty("--blue", hex); root.setProperty("--onblue", /celeste|verde|amarillo|rosado/.test(c) ? "#06101f" : "#fff");
+    root.setProperty("--blue", hex); root.setProperty("--onblue", /celeste|verde|amarillo|rosado|lila|plateado|esmeralda|lima|turquesa/.test(c) ? "#06101f" : "#fff");
     try { localStorage.setItem("techi.color", c); } catch (e) {}
     Caras.color(c);
   };
@@ -1025,7 +1118,86 @@ setInterval(() => { li = (li + 1) % lines.length; document.getElementById("bubbl
 
 // ---------- v6.3.6 · Página en español, English y português ----------
 // [texto en español (completo o su comienzo), English, português]
+// ---------- v1.14.1 · Así se ve hoy, juegos y caras (se dibuja en el idioma elegido) ----------
+const VIT_SHOTS = [
+  ["inicio", ["Tu compañero con cara", "Le hablas o le escribes y te responde.", "Your companion with a face", "Talk or type to it and it answers.", "Seu companheiro com rosto", "Fale ou escreva e ele responde."]],
+  ["todo", ["Todo Techi", "Juegos, Modos, Salud, Agenda y más, a un toque.", "All of Techi", "Games, Modes, Health, Agenda and more, one tap away.", "Todo o Techi", "Jogos, Modos, Saúde, Agenda e mais, a um toque."]],
+  ["juegos", ["Juegos y retos", "12 juegos, tu racha y tu colección de caras.", "Games and challenges", "12 games, your streak and your face collection.", "Jogos e desafios", "12 jogos, sua sequência e sua coleção de rostos."]],
+  ["caras", ["Caras de animales", "Se ganan con tu racha y jugando.", "Animal faces", "You earn them with your streak and by playing.", "Rostos de animais", "Você ganha com sua sequência e jogando."]],
+  ["retos", ["Retos diarios", "Agua, ejercicio, meditación y lectura, con racha.", "Daily challenges", "Water, exercise, meditation and reading, with a streak.", "Desafios diários", "Água, exercício, meditação e leitura, com sequência."]],
+  ["salud", ["Tu teléfono al día", "Batería, memoria, espacio y temperatura.", "Your phone at a glance", "Battery, memory, storage and temperature.", "Seu celular em dia", "Bateria, memória, espaço e temperatura."]],
+  ["modos", ["Modos", "Apoyo emocional, idiomas, diversión y más.", "Modes", "Emotional support, languages, fun and more.", "Modos", "Apoio emocional, idiomas, diversão e mais."]],
+  ["agenda", ["Agenda", "Recordatorios, listas y tu entrenamiento.", "Agenda", "Reminders, lists and your workouts.", "Agenda", "Lembretes, listas e seu treino."]]
+];
+const VIT_GAMES = [
+  ["trencito", "g", ["El trencito de Techi", "Junta monedas y esquiva obstáculos", "Techi's little train", "Collect coins and dodge obstacles", "O trenzinho do Techi", "Junte moedas e desvie dos obstáculos"]],
+  ["parejas", "g", ["Parejas de Techi", "20 niveles, con cartas bomba", "Techi's pairs", "20 levels, with bomb cards", "Pares do Techi", "20 níveis, com cartas-bomba"]],
+  ["eco", "g", ["Eco de colores", "Repite la secuencia de Techi", "Color echo", "Repeat Techi's sequence", "Eco de cores", "Repita a sequência do Techi"]],
+  ["caritas", "g", ["Atrapa caritas", "Toca las caritas antes de que se escondan", "Catch the faces", "Tap the faces before they hide", "Pegue as carinhas", "Toque nas carinhas antes que se escondam"]],
+  ["tres", "n", ["Tres en línea", "Contra Techi o de a dos, con tres tableros", "Tic-tac-toe", "Against Techi or two players, with three boards", "Jogo da velha", "Contra o Techi ou em dupla, com três tabuleiros"]],
+  ["ahorcado", "n", ["Ahorcado de Techi", "Adivina la palabra antes de que se apague", "Techi's hangman", "Guess the word before the battery runs out", "Forca do Techi", "Adivinhe a palavra antes que a bateria acabe"]],
+  ["estrellas", "p", ["Lluvia de estrellas", "Cometas y naves: ¡cuidado!", "Star shower", "Comets and ships: watch out!", "Chuva de estrelas", "Cometas e naves: cuidado!"]],
+  ["corre", "p", ["Corre Techi", "Salta, esquiva y junta bits", "Run, Techi", "Jump, dodge and collect bits", "Corre, Techi", "Pule, desvie e junte bits"]],
+  ["circuito", "p", ["Circuito", "Gira las piezas y enciende todo", "Circuit", "Rotate the pieces and light it all up", "Circuito", "Gire as peças e acenda tudo"]],
+  ["torre", "p", ["Torre de bloques", "Apila con precisión hasta el cielo", "Block tower", "Stack with precision up to the sky", "Torre de blocos", "Empilhe com precisão até o céu"]],
+  ["calculo", "p", ["Cálculo relámpago", "Cuentas rápidas contra el reloj", "Lightning math", "Quick sums against the clock", "Cálculo relâmpago", "Contas rápidas contra o relógio"]],
+  ["laberinto", "p", ["Laberinto de Techi", "Desliza y encuentra la estrella", "Techi's maze", "Slide and find the star", "Labirinto do Techi", "Deslize e encontre a estrela"]]
+];
+const VIT_TAGS = { g: ["Gratis", "Free", "Grátis"], n: ["Nuevo", "New", "Novo"], p: ["TechiPro", "TechiPro", "TechiPro"] };
+// [id, cómo se gana (r racha · p parejas · j juegos · x TechiPro), es, en, pt]
+const VIT_CARAS = [
+  ["mono", "r", "El Mono travieso", "Mischievous Monkey", "Macaco travesso"], ["tigre", "r", "Garra de Tigre", "Tiger Claw", "Garra de Tigre"],
+  ["elefante", "r", "Memoria de Elefante", "Elephant Memory", "Memória de Elefante"], ["leon", "r", "El rey de la racha", "King of the Streak", "Rei da sequência"],
+  ["iguana", "r", "Leyenda Iguana", "Iguana Legend", "Lenda Iguana"], ["panda", "p", "Panda curioso", "Curious Panda", "Panda curioso"],
+  ["zorro", "p", "Zorro astuto", "Clever Fox", "Raposa astuta"], ["conejo", "p", "Conejo veloz", "Swift Rabbit", "Coelho veloz"],
+  ["rana", "p", "Rana saltarina", "Jumping Frog", "Rã saltitante"], ["buho", "p", "Búho sabio", "Wise Owl", "Coruja sábia"],
+  ["pinguino", "p", "Pingüino elegante", "Elegant Penguin", "Pinguim elegante"], ["koala", "p", "Koala tranquilo", "Calm Koala", "Coala tranquilo"],
+  ["unicornio", "p", "Unicornio mágico", "Magic Unicorn", "Unicórnio mágico"], ["astronauta", "p", "Astronauta", "Astronaut", "Astronauta"],
+  ["pirata", "p", "Capitán pirata", "Pirate Captain", "Capitão pirata"], ["marinero", "r", "Lobo de mar", "Sea Wolf", "Lobo do mar"],
+  ["ladron", "r", "Ladrón de noches", "Night Thief", "Ladrão da noite"], ["piloto", "r", "Piloto de leyenda", "Legend Racer", "Piloto lendário"],
+  ["fantasma", "j", "Fantasma de la estación", "Station Ghost", "Fantasma da estação"], ["ninja", "j", "Ninja del riel", "Rail Ninja", "Ninja do trilho"],
+  ["alien", "j", "Mente alienígena", "Alien Mind", "Mente alienígena"], ["robot", "x", "Techi robot", "Robot Techi", "Techi robô"],
+  ["vampiro", "x", "Conde Techi", "Count Techi", "Conde Techi"], ["mago", "x", "Mago Techi", "Wizard Techi", "Mago Techi"],
+  ["dragon", "x", "Dragón Techi", "Dragon Techi", "Dragão Techi"], ["vaquero", "x", "Vaquero Techi", "Cowboy Techi", "Vaqueiro Techi"]
+];
+const VIT_COMO = { r: ["Con tu racha", "With your streak", "Com sua sequência"], p: ["Pasando Parejas", "Beating Pairs", "Vencendo Pares"], j: ["Récord en juegos", "Game record", "Recorde nos jogos"], x: ["TechiPro", "TechiPro", "TechiPro"] };
+const VIT_NOTA = ["Capturas reales de la app de Android (en español).", "Real screenshots of the Android app (in Spanish).", "Capturas reais do app Android (em espanhol)."];
+function renderVit(l) {
+  const i = l === "en" ? 1 : l === "pt" ? 2 : 0, k = i * 2;
+  const g = document.getElementById("vitGal"); if (!g) return;
+  g.innerHTML = VIT_SHOTS.map(x => `<figure class="vit-shot"><div class="ph"><img src="img/app/${x[0]}.webp" width="540" height="1170" loading="lazy" decoding="async" alt="${x[1][k]}"></div><h3>${x[1][k]}</h3><p>${x[1][k + 1]}</p></figure>`).join("");
+  document.getElementById("vitNota").textContent = VIT_NOTA[i];
+  document.getElementById("vitGames").innerHTML = VIT_GAMES.map(x => {
+    const foto = x[0] === "caritas" ? `<div class="nofoto"><span><img src="img/caras/panda.webp" width="220" height="220" loading="lazy" alt=""></span></div>` : `<img src="img/juegos/${x[0]}.webp" width="240" height="240" loading="lazy" decoding="async" alt="${x[2][k]}">`;
+    return `<div class="game">${foto}<span class="tag ${x[1] === "p" ? "pro" : x[1] === "n" ? "nuevo" : ""}">${VIT_TAGS[x[1]][i]}</span><div class="gt"><h3>${x[2][k]}</h3><p>${x[2][k + 1]}</p></div></div>`;
+  }).join("");
+  document.getElementById("vitCaras").innerHTML = VIT_CARAS.map(x =>
+    `<div class="cara26"><img src="img/caras/${x[0]}.webp" width="220" height="220" loading="lazy" decoding="async" alt="${x[2 + i]}"><b>${x[2 + i]}</b><small class="${x[1] === "x" ? "pro" : ""}">${VIT_COMO[x[1]][i]}</small></div>`).join("");
+}
+
 const TR = [
+  ["Dos toques a la cápsula y Techi se va a descansar", "Double-tap the capsule and Techi goes to rest until you wake it, ideal for recording or taking a call.", "Dois toques na cápsula e o Techi vai descansar até você acordá-lo, ideal para gravar ou atender uma ligação."],
+  ["🎨 Rediseño completo de la app", "🎨 A completely redesigned app", "🎨 App totalmente redesenhado"],
+  ["Pantallas nuevas y más limpias: Inicio con su cápsula, el menú «Todo Techi» (Juegos, Modos, Salud, Agenda, Mostrar a Techi…) y colores que cambian toda la interfaz.", "New, cleaner screens: Home with its capsule, the “All of Techi” menu (Games, Modes, Health, Agenda, Show Techi…) and colors that change the whole interface.", "Telas novas e mais limpas: Início com a cápsula, o menu «Todo o Techi» (Jogos, Modos, Saúde, Agenda, Mostrar ao Techi…) e cores que mudam toda a interface."],
+  ["📸 Mostrar a Techi", "📸 Show Techi", "📸 Mostrar ao Techi"],
+  ["Toma una foto o elige una de la galería y Techi te dice qué es y cómo se arregla. Gratis pruebas con una foto; con TechiPro, sin límite y también con capturas de pantalla.", "Take a photo or pick one from your gallery and Techi tells you what it is and how to fix it. Try it free with one photo; with TechiPro it is unlimited and also works with screenshots.", "Tire uma foto ou escolha uma da galeria e o Techi diz o que é e como consertar. Teste grátis com uma foto; com o TechiPro é sem limite e também funciona com capturas de tela."],
+  ["🎮 12 juegos para pasar el rato", "🎮 12 games to pass the time", "🎮 12 jogos para passar o tempo"],
+  ["Se suman Tres en línea y el Ahorcado de Techi, más Lluvia de estrellas, Corre Techi, Circuito, Torre de bloques, Cálculo relámpago y el Laberinto. Varios de TechiPro se prueban con tres niveles gratis.", "Tic-tac-toe and Techi's hangman join Star shower, Run Techi, Circuit, Block tower, Lightning math and the Maze. Several TechiPro games can be tried with three free levels.", "Entram o Jogo da velha e a Forca do Techi, além de Chuva de estrelas, Corre Techi, Circuito, Torre de blocos, Cálculo relâmpago e o Labirinto. Vários jogos do TechiPro podem ser testados com três níveis grátis."],
+  ["🦁 26 caras para coleccionar", "🦁 26 faces to collect", "🦁 26 rostos para colecionar"],
+  ["Mono, tigre, elefante, león, iguana, panda, zorro, astronauta, pirata, ninja… Se ganan con tu racha de días, pasando niveles de Parejas y rompiendo récords.", "Monkey, tiger, elephant, lion, iguana, panda, fox, astronaut, pirate, ninja… You earn them with your day streak, by beating Pairs levels and breaking records.", "Macaco, tigre, elefante, leão, iguana, panda, raposa, astronauta, pirata, ninja… Você ganha com sua sequência de dias, passando níveis de Pares e batendo recordes."],
+  ["🗣 Voz natural de Techi", "🗣 Techi's natural voice", "🗣 Voz natural do Techi"],
+  ["Techi habla con una voz más natural, desde la nube con TechiPro. Si no hay internet, usa una voz que se descarga en tu teléfono.", "Techi speaks with a more natural voice, from the cloud with TechiPro. With no internet it uses a voice you download to your phone.", "O Techi fala com uma voz mais natural, pela nuvem com o TechiPro. Sem internet, usa uma voz que você baixa no celular."],
+  ["😴 Descanso hasta que tú lo despiertes", "😴 Rest until you wake it", "😴 Descanso até você acordá-lo"],
+  ["El botón de la notificación dice «Descansar» y Techi se queda quieto, sin horario, hasta que lo despiertes tú.", "The notification button says “Rest” and Techi stays quiet, with no timer, until you wake it.", "O botão da notificação diz «Descansar» e o Techi fica quieto, sem horário, até você acordá-lo."],
+  ["Así se ve", "How it looks", "Como é"], ["Juegos", "Games", "Jogos"],
+  ["Nuevo diseño", "New design", "Novo design"],
+  ["Un Techi renovado, pensado para tu bolsillo.", "A renewed Techi, made for your pocket.", "Um Techi renovado, pensado para o seu bolso."],
+  ["Pantallas más limpias, colores que se adaptan a ti", "Cleaner screens, colors that adapt to you and everything one tap away. This is how Techi looks today on Android.", "Telas mais limpas, cores que se adaptam a você e tudo a um toque. Assim o Techi é hoje no Android."],
+  ["Juegos y colección", "Games and collection", "Jogos e coleção"],
+  ["12 juegos, retos diarios y 26 caras para coleccionar.", "12 games, daily challenges and 26 faces to collect.", "12 jogos, desafios diários e 26 rostos para colecionar."],
+  ["Juega para pasar el rato, cuida tu racha", "Play to pass the time, keep your day streak and earn animal and costume faces for Techi. For free you get six full games and can try three levels of several of the TechiPro ones.", "Jogue para passar o tempo, cuide da sua sequência de dias e ganhe rostos de animais e fantasias para o Techi. De graça você tem seis jogos completos e pode testar três níveis de vários jogos do TechiPro."],
+  ["Colección de 26 caras.", "Collection of 26 faces.", "Coleção de 26 rostos."],
+  ["Se ganan con tu racha de días, pasando niveles", "You earn them with your day streak, by beating Pairs levels or by breaking records in the games. Tap one and Techi puts it on right away.", "Você ganha com sua sequência de dias, passando níveis de Pares ou batendo recordes nos jogos. Toque em um e o Techi coloca na hora."],
   ["Caras", "Faces", "Rostos"], ["Qué hace", "What it does", "O que faz"], ["Qué pedirle", "What to ask", "O que pedir"],
   ["Voces", "Voices", "Vozes"], ["Colores", "Colors", "Cores"], ["Novedades", "What's new", "Novidades"], ["Planes", "Plans", "Planos"],
   ["Descargar", "Download", "Baixar"], ["Apoyar", "Support", "Apoiar"], ["Descargar gratis", "Free download", "Baixar grátis"],
@@ -1062,10 +1234,10 @@ const TR = [
   ["Caras exclusivas:", "Exclusive faces: robot, vampire, wizard, dragon and cowboy.", "Caras exclusivas: robô, vampiro, mago, dragão e vaqueiro."],
   ["Diagnóstico profundo: temperatura", "Deep diagnosis: temperature curves, thermal paste, battery and how healthy your phone is.", "Diagnóstico profundo: curvas de temperatura, pasta térmica, bateria e a saúde do celular."],
   ["Comandos avanzados, como organizar", "Advanced commands, such as organizing your screens with one tap.", "Comandos avançados, como organizar suas telas com um toque."],
-  ["Todos los colores:", "All the colors: light blue, orange, purple, pink, red and more.", "Todas as cores: azul-claro, laranja, roxo, rosa, vermelho e mais."],
+  ["Todos los colores:", "All 16 colors: light blue, orange, purple, pink, red, fuchsia, lime, indigo, turquoise and more.", "Todas as 16 cores: azul-claro, laranja, roxo, rosa, vermelho, fúcsia, limão, índigo, turquesa e mais."],
   ["3 días de prueba gratis; se cancela", "3-day free trial; cancel anytime on Google Play. Monthly about CLP $3,000 or yearly about CLP $25,000; on Google Play you see the exact price in your currency.", "3 dias de teste grátis; cancele quando quiser no Google Play. Mensal cerca de CLP $3.000 ou anual cerca de CLP $25.000; no Google Play você vê o preço exato na sua moeda."],
   ["Techi es gratis para usar todos los días", "Techi is free to use every day, with a daily quota of queries to the smart server. TechiPro, an optional subscription on the Google Play version (about CLP $3,000 a month or $25,000 a year, with a 3-day free trial), removes that limit and the ads and adds advanced features. The Google Play version shows ads; with TechiPro you see none.", "O Techi é grátis para usar todo dia, com uma cota diária de consultas ao servidor inteligente. O TechiPro, assinatura opcional na versão do Google Play (cerca de CLP $3.000 por mês ou $25.000 por ano, com 3 dias de teste grátis), tira esse limite e os anúncios e adiciona funções avançadas. A versão do Google Play mostra anúncios; com o TechiPro você não vê nenhum."],
-  ["Voz privada de fábrica", "Voice <b>private</b> by default", "Voz <b>privada</b> por padrão"], ["20 caras distintas", "<b>20</b> different faces", "<b>20</b> rostos diferentes"],
+  ["Voz privada de fábrica", "Voice <b>private</b> by default", "Voz <b>privada</b> por padrão"], ["26 caras para coleccionar", "<b>26</b> faces to collect", "<b>26</b> rostos para colecionar"], ["20 caras distintas", "<b>20</b> different faces", "<b>20</b> rostos diferentes"],
   ["Personalidad", "Personality", "Personalidade"],
   ["Expresivo, cercano y con carácter propio.", "Expressive, friendly and full of character.", "Expressivo, próximo e com personalidade própria."],
   ["Estas son sus caras, con los mismos", "These are its faces, with the same strokes and movements as the app. Ask for any of its 15 expressions —“show me your happy face”, “be a cat”— or one of its animations: headphones when music is playing, dancing, juggling, golf and a party hat on your birthday.", "Estas são as caras dele, com os mesmos traços e movimentos do app. Peça qualquer uma das 15 expressões —«mostra sua cara de feliz», «vira gato»— ou uma das animações: fones quando toca música, dança, malabares, golfe e chapéu de festa no seu aniversário."],
@@ -1089,6 +1261,8 @@ const TR = [
   ["Así se ve Techi en el PC y en el celular.", "This is Techi on PC and on the phone. Pick one of its colors and its eyes, the capsule, the buttons and the chat change with you. In Settings › Personalization or by voice: “Techi, turn green”.", "Assim é o Techi no PC e no celular. Escolha uma das cores e os olhos, a cápsula, os botões e o chat mudam com você. Em Ajustes › Personalização ou pela voz: «Techi, fica verde»."],
   ["Azul", "<i></i>Blue", "<i></i>Azul"], ["Celeste", "<i></i>Light blue", "<i></i>Celeste"], ["Verde", "<i></i>Green", "<i></i>Verde"], ["Amarillo", "<i></i>Yellow", "<i></i>Amarelo"],
   ["Naranja", "<i></i>Orange", "<i></i>Laranja"], ["Morado", "<i></i>Purple", "<i></i>Roxo"], ["Rosado", "<i></i>Pink", "<i></i>Rosa"], ["Rojo", "<i></i>Red", "<i></i>Vermelho"],
+  ["Marrón", "<i></i>Brown", "<i></i>Marrom"], ["Lila", "<i></i>Lilac", "<i></i>Lilás"], ["Plateado", "<i></i>Silver", "<i></i>Prateado"], ["Esmeralda", "<i></i>Emerald", "<i></i>Esmeralda"],
+  ["Fucsia", "<i></i>Fuchsia", "<i></i>Fúcsia"], ["Lima", "<i></i>Lime", "<i></i>Limão"], ["Índigo", "<i></i>Indigo", "<i></i>Índigo"], ["Turquesa", "<i></i>Turquoise", "<i></i>Turquesa"],
   ["En tu computador", "On your computer", "No seu computador"], ["En tu teléfono", "On your phone", "No seu celular"],
   ["Siempre a un toque.", "Always one tap away.", "Sempre a um toque."],
   ["En el teléfono, Techi se esconde", "On the phone, Techi hides in a capsule at the top of your screen. Tap it, it opens, listens and hides again. From any app.", "No celular, o Techi se esconde numa cápsula no topo da tela. Você toca, ela se abre, escuta e se esconde de novo. De qualquer app."],
@@ -1132,6 +1306,12 @@ const TR = [
   ["Toca dos veces la cápsula y Techi desaparece con una animación rápida y descansa hasta que abras la app o toques «Despertar» en la notificación.", "Double-tap the capsule and Techi disappears with a quick animation and rests until you open the app or tap “Wake up” in the notification.", "Toque duas vezes na cápsula e o Techi some com uma animação rápida e descansa até você abrir o app ou tocar em «Acordar» na notificação."],
   ["📱 Tu teléfono y tu PC, conectados", "📱 Your phone and your PC, connected", "📱 Seu telefone e seu PC, conectados"],
   ["Con los dos en la misma red Wi-Fi, pídele al teléfono «abre Spotify en mi PC», o al PC «haz sonar mi teléfono». Se activa en el PC, en Ajustes › Tu teléfono, y viene apagado.", "With both on the same Wi-Fi network, send commands from your phone to your PC and from your PC to your phone. Turn it on in the PC app, under Settings › Your phone. It is off by default.", "Com os dois na mesma rede Wi-Fi, envie comandos do telefone para o PC e do PC para o telefone. Ative no PC, em Ajustes › Seu telefone. Vem desligado."],
+  ["🧹 Recordatorios y listas que puedes corregir", "🧹 Reminders and lists you can fix", "🧹 Lembretes e listas que você pode corrigir"],
+  ["Si te equivocas, lo arreglas sin tocar nada: «¿qué recordatorios tengo?», «borra el recordatorio de la leche», «quita el pan de mi lista», «anota comprar pilas y jabón». En pantalla, cada recordatorio y cada cosa de la lista tiene su ✕.", "If you make a mistake, fix it without touching anything: “what reminders do I have?”, “delete the milk reminder”, “remove bread from my list”, “add buy batteries and soap”. On screen, every reminder and list item has its ✕.", "Se errar, corrija sem tocar em nada: «quais lembretes eu tenho?», «apague o lembrete do leite», «tire o pão da minha lista», «anote comprar pilhas e sabão». Na tela, cada lembrete e item da lista tem seu ✕."],
+  ["🏍 Modo moto con música de verdad", "🏍 Riding mode with real music", "🏍 Modo moto com música de verdade"],
+  ["Con el casco puesto, la música ya no suena como en una llamada: mientras suena, Techi te oye por el teléfono, y al pausar vuelve a escucharte por el casco. Además entiende mejor la voz que llega bajita por el micrófono del casco.", "With the helmet on, music no longer sounds like a phone call: while it plays, Techi hears you through the phone, and when you pause it listens through the helmet again. It also understands better the quiet voice that comes through the helmet mic.", "Com o capacete, a música não soa mais como chamada: enquanto toca, o Techi te ouve pelo telefone e, ao pausar, volta a te ouvir pelo capacete. Também entende melhor a voz fraca do microfone do capacete."],
+  ["🔊 Volumen exacto y «repite»", "🔊 Exact volume and “repeat”", "🔊 Volume exato e «repete»"],
+  ["Dile «volumen al 50», «súbele un poco el volumen» o «volumen al máximo». Y si no alcanzaste a oírlo, «Techi, repite» y vuelve a decirlo.", "Say “volume to 50”, “turn the volume up a bit” or “volume to max”. And if you missed it, “Techi, repeat” and it says it again.", "Diga «volume em 50», «aumenta um pouco o volume» ou «volume no máximo». E se não ouviu, «Techi, repete» e ele diz de novo."],
   ["🏆 Retos, colores y caras de animales", "🏆 Challenges, colors and animal faces", "🏆 Desafios, cores e caras de animais"],
   ["En el teléfono, cumple misiones de agua, ejercicio, meditación y lectura, cuida tu racha y gana colores y caras de animales para Techi.", "On your phone, complete water, exercise, meditation and reading missions, keep your streak and earn colors and animal faces for Techi.", "No telefone, cumpra missões de água, exercício, meditação e leitura, cuide da sua sequência e ganhe cores e caras de animais para o Techi."],
   ["Techi se actualiza solo: no tienes", "Techi updates itself: you don't need to download it again.", "O Techi se atualiza sozinho: você não precisa baixá-lo de novo."],
@@ -1197,7 +1377,7 @@ const TR = [
   ["Techi no me escucha en el PC", "Techi can't hear me on my PC", "O Techi não me escuta no PC"],
   ["Primero actualiza a la versión 6.3.4", "First update to version 6.3.4 or newer: it fixes the most common case, when your user name or folder has accents or “ñ”. Then open Techi › Settings › Voice &amp; activation › “Check and repair my ear” (or type “why can't you hear me?”) and Techi checks and fixes itself. Other causes: 1) you opened Techi from inside the ZIP: right-click the ZIP › “Extract all” and open Techi.exe from the extracted folder; 2) a free Microsoft component (Visual C++) is missing or outdated: Techi offers to install it with one button; 3) Windows is blocking the microphone: Settings › Privacy &amp; security › Microphone, turn on access and “desktop apps”. And remember to say “Techi” before asking.", "Primeiro atualize para a versão 6.3.4 ou mais nova: ela corrige o caso mais comum, quando seu usuário ou sua pasta têm acentos ou «ñ». Depois abra o Techi › Ajustes › Voz e ativação › «Revisar e reparar meu ouvido» (ou escreva «por que você não me escuta?») e o Techi se revisa e se conserta sozinho. Outras causas: 1) você abriu o Techi de dentro do ZIP: clique com o botão direito no ZIP › «Extrair tudo» e abra o Techi.exe da pasta extraída; 2) falta, ou está desatualizado, um componente gratuito da Microsoft (Visual C++): o Techi oferece instalá-lo com um botão; 3) o Windows bloqueia o microfone: Configurações › Privacidade e segurança › Microfone, ative o acesso e «aplicativos da área de trabalho». E lembre de dizer «Techi» antes de pedir algo."],
   ["¿Puedo cambiar el color de Techi?", "Can I change Techi's color?", "Posso mudar a cor do Techi?"],
-  ["Sí. En Ajustes › Personalización", "Yes. In Settings › Personalization pick its color: blue, light blue, green, yellow, orange, purple, pink or red. Its eyes, mouth, capsule and the app details change, in dark or light theme. You can also say “Techi, turn red”. Alerts always show in amber, so they stand out with any color. In the Android version on Google Play, blue, yellow and green are free; light blue, orange, purple, pink and red come with TechiPro.", "Sim. Em Ajustes › Personalização escolha a cor: azul, celeste, verde, amarelo, laranja, roxo, rosa ou vermelho. Mudam os olhos, a boca, a cápsula e os detalhes do app, no tema escuro ou claro. Também pode dizer «Techi, fica vermelho». Os alertas aparecem sempre em âmbar, assim se destacam com qualquer cor. Na versão Android do Google Play, azul, amarelo e verde são grátis; azul-claro, laranja, roxo, rosa e vermelho vêm com o TechiPro."],
+  ["Sí. En Ajustes › Personalización", "Yes. In Settings › Personalization pick its color from 16: blue, light blue, green, yellow, orange, purple, pink, red, brown, lilac, silver, emerald, fuchsia, lime, indigo or turquoise. Its eyes, mouth, capsule and the app details change, in dark or light theme. You can also say “Techi, turn red”. Alerts always show in amber, so they stand out with any color. In the Android version on Google Play, blue, yellow and green are free; light blue, orange, purple, pink and red come with TechiPro.", "Sim. Em Ajustes › Personalização escolha a cor entre 16: azul, celeste, verde, amarelo, laranja, roxo, rosa, vermelho, marrom, lilás, prateado, esmeralda, fúcsia, limão, índigo ou turquesa. Mudam os olhos, a boca, a cápsula e os detalhes do app, no tema escuro ou claro. Também pode dizer «Techi, fica vermelho». Os alertas aparecem sempre em âmbar, assim se destacam com qualquer cor. Na versão Android do Google Play, azul, amarelo e verde são grátis; azul-claro, laranja, roxo, rosa e vermelho vêm com o TechiPro."],
   ["¿Gasta mucha batería?", "Does it drain the battery? Why does it sometimes stop listening?", "Gasta muita bateria? Por que às vezes para de escutar?"],
   ["Techi gasta poco:", "Techi uses little: only one face is active at a time, it only listens closely when there's a voice nearby, its face barely redraws when still and its AI turns itself off after 3 minutes without use. If it stops hearing you, it's almost always the brand's battery saver (Xiaomi, Redmi, Huawei, Honor, Samsung, Oppo, Realme, Vivo, Nokia…): in Techi's Settings tap “Keep your phone from putting Techi to sleep” and it takes you to the right screen on your phone.", "O Techi gasta pouco: só um rosto fica ativo por vez, ele só escuta com atenção quando há voz por perto, o rostinho quase não se redesenha quando está parado e a IA desliga sozinha depois de 3 minutos sem uso. Se ele parar de escutar, quase sempre é a economia de bateria da marca (Xiaomi, Redmi, Huawei, Honor, Samsung, Oppo, Realme, Vivo, Nokia…): nos Ajustes do Techi toque em «Não deixe o celular fazer o Techi dormir» e ele leva você à tela certa do seu celular."],
   ["¿Funciona con el teléfono bloqueado?", "Does it work with the phone locked?", "Funciona com o celular bloqueado?"],
@@ -1319,6 +1499,7 @@ const META_TR = {
     document.title = m[0]; if (metaD) metaD.content = m[1];
     btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
     if (!(first && l === "es")) renderDyn(l);
+    renderVit(l);
     showVersions();
   }
   let l0 = "es";
